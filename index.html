@@ -4,19 +4,28 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#08090D" />
-    <meta name="description" content="Digital Developer Lab - Personal Portfolio & Workspace of a Java Full Stack Developer and Information Technology Specialist." />
-    
+    <meta name="theme-color" content="#05070F" />
+    <meta
+      name="description"
+      content="Mowleeswaran G — Java Full Stack Developer & Information Technology Undergraduate. Interactive futuristic portfolio showcasing Spring Boot, React.js, AI projects, internships, and verified certifications."
+    />
+    <meta property="og:title" content="Mowleeswaran G — Java Full Stack Developer Portfolio" />
+    <meta
+      property="og:description"
+      content="Explore an interactive futuristic developer universe featuring CarbonTrack, AgriAssist AI, Spring Boot systems, and verified credentials."
+    />
+    <meta property="og:type" content="website" />
+
     <!-- Preconnect Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    
+
     <!-- Pre-render Theme Flash Prevention Script -->
     <script>
-      (function() {
+      (function () {
         try {
           var saved = localStorage.getItem('portfolio-theme');
-          var theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
           if (theme === 'light') {
             document.documentElement.classList.add('light');
             document.documentElement.classList.remove('dark');
@@ -30,7 +39,7 @@
       })();
     </script>
 
-    <title>Digital Developer Lab // Java Full Stack Portfolio</title>
+    <title>Mowleeswaran G // Java Full Stack Developer Universe</title>
   </head>
   <body class="bg-lab-bg text-lab-text-primary min-h-screen antialiased">
     <div id="root"></div>

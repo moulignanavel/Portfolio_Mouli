@@ -1,159 +1,193 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef, useState } from 'react';
+import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 import { Container } from '../components/common/Container';
 import { SectionHeading } from '../components/common/SectionHeading';
-import { GlassCard } from '../components/common/GlassCard';
+import { TiltCard } from '../components/common/TiltCard';
 import { Badge } from '../components/common/Badge';
-import { 
-  Briefcase, 
-  Calendar, 
-  ChevronRight, 
-  Building2 
+import {
+  Briefcase,
+  Calendar,
+  ChevronRight,
+  ChevronDown,
+  Building2,
 } from 'lucide-react';
-
-const INTERNSHIPS = [
-  {
-    id: 'infosys-springboard',
-    role: 'Java Full Stack Developer Intern',
-    organization: 'Infosys Springboard',
-    duration: 'Jun 2026 – Aug 2026',
-    badgeColor: 'emerald',
-    accentClass: 'text-emerald-400',
-    responsibilities: [
-      'Completed practical modules and hands-on projects in Java enterprise development and the Spring ecosystem.',
-      'Designed and integrated backend REST services with responsive frontend user interfaces.',
-      'Applied object-oriented programming principles, software architecture patterns, and clean code practices.'
-    ],
-    technologies: ['Java', 'Spring Boot', 'React.js', 'REST APIs', 'MySQL']
-  },
-  {
-    id: 'skillsync',
-    role: 'Java Full Stack Developer Intern',
-    organization: 'SkillSync',
-    duration: 'Sep 2025 – Nov 2025',
-    badgeColor: 'indigo',
-    accentClass: 'text-indigo-400',
-    responsibilities: [
-      'Built full-stack web features using Java Spring Boot backends and dynamic React.js frontends.',
-      'Developed and tested RESTful API endpoints for secure frontend-backend communication.',
-      'Worked with relational databases to design structured schemas and optimize query performance.'
-    ],
-    technologies: ['Java', 'Spring Boot', 'React.js', 'REST APIs', 'MySQL']
-  },
-  {
-    id: 'ibm-edunet',
-    role: 'Frontend Developer Intern',
-    organization: 'IBM Edunet Foundation',
-    duration: 'Aug 2025 – Sep 2025',
-    badgeColor: 'cyan',
-    accentClass: 'text-lab-cyan',
-    responsibilities: [
-      'Developed responsive frontend user interfaces using modern web standards and clean layout design.',
-      'Implemented interactive component structures focusing on seamless user experience across devices.',
-      'Collaborated on web application development best practices and frontend performance optimization.'
-    ],
-    technologies: ['HTML5', 'CSS3', 'JavaScript', 'React.js', 'Tailwind CSS']
-  }
-];
+import { INTERNSHIPS } from '../data/portfolioData';
+import { soundEngine } from '../utils/soundEngine';
+import { cn } from '../utils/cn';
 
 /**
- * Experience Section Component matching the Digital Developer Lab design system.
- * Dedicated to Internship Experience:
- * 1. Infosys Springboard (Jun 2026 – Aug 2026)
- * 2. SkillSync (Sep 2025 – Nov 2025)
- * 3. IBM Edunet Foundation (Aug 2025 – Sep 2025)
+ * Scroll-linked animated Experience Timeline with growing neon progress beam,
+ * pulsing milestone markers, and interactive expandable cards.
  */
 export const Experience = () => {
-  return (
-    <section id="experience" className="scroll-mt-24 py-6 sm:py-8 relative overflow-hidden">
-      {/* Ambient Background Accents */}
-      <div className="absolute top-1/3 left-0 w-80 h-80 bg-lab-cyan/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 right-0 w-96 h-96 bg-lab-indigo/5 rounded-full blur-3xl pointer-events-none" />
+  const timelineRef = useRef(null);
+  const [expandedId, setExpandedId] = useState(INTERNSHIPS[0]?.id || null);
 
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ['start 80%', 'end 60%'],
+  });
+  const lineScaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
+
+  const toggleExpand = (id) => {
+    soundEngine.playClick();
+    setExpandedId((prev) => (prev === id ? null : id));
+  };
+
+  return (
+    <section id="experience" className="scroll-mt-24 py-10 sm:py-14 relative overflow-hidden">
       <Container>
-        {/* Section Heading */}
         <SectionHeading
           tag="// 04. EXPERIENCE_TIMELINE"
           title="Experience"
           subtitle="Full Stack & Frontend Developer Internships"
-          description="A timeline of my developer internships and hands-on industry experience."
+          description="Scroll down to trace my developer timeline and click any milestone card to inspect or collapse details."
         />
 
-        {/* --- INTERNSHIPS TIMELINE --- */}
-        <div>
-          <div className="flex items-center gap-2 mb-6 font-mono text-sm text-lab-cyan font-bold">
-            <Briefcase className="w-4 h-4 text-lab-cyan" />
-            <span>INTERNSHIP_TIMELINE</span>
-            <span className="text-lab-border">|</span>
-            <span className="text-xs text-lab-text-muted font-normal">3 ROLES</span>
-          </div>
+        <div className="flex items-center gap-2 mb-6 font-mono text-xs sm:text-sm text-lab-cyan font-bold">
+          <Briefcase className="w-4 h-4" />
+          <span>MISSION_TIMELINE</span>
+          <span className="text-lab-border">|</span>
+          <span className="text-xs text-lab-text-muted font-normal">
+            {INTERNSHIPS.length} VERIFIED INTERNSHIPS
+          </span>
+        </div>
 
-          {/* Vertical Timeline */}
-          <div className="relative pl-4 sm:pl-8 border-l border-lab-border/80 space-y-6 sm:space-y-8 ml-2 sm:ml-4">
-            {INTERNSHIPS.map((internship, index) => (
+        {/* Scroll-Animated Vertical Timeline */}
+        <div ref={timelineRef} className="relative pl-8 sm:pl-12 ml-2 sm:ml-4 space-y-6 sm:space-y-8">
+          {/* Base inactive track */}
+          <div className="absolute left-[11px] sm:left-[15px] top-2 bottom-2 w-[2px] bg-lab-border rounded-full" />
+
+          {/* Glowing scroll-driven active progress beam */}
+          <motion.div
+            style={{ scaleY: lineScaleY, originY: 0 }}
+            className="absolute left-[11px] sm:left-[15px] top-2 bottom-2 w-[2px] rounded-full bg-gradient-to-b from-sky-400 via-indigo-400 to-purple-500 shadow-[0_0_16px_rgba(56,189,248,0.85)]"
+          />
+
+          {INTERNSHIPS.map((internship, index) => {
+            const isExpanded = expandedId === internship.id;
+            return (
               <motion.div
                 key={internship.id}
-                initial={{ opacity: 0, x: -16 }}
+                initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.38, delay: index * 0.08, ease: [0.21, 0.47, 0.32, 0.98] }}
+                transition={{
+                  duration: 0.42,
+                  delay: index * 0.08,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
                 className="relative group"
               >
-                {/* Timeline Dot Node with Animated Radar Pulse */}
-                <div className="absolute -left-[21px] sm:-left-[37px] top-1.5 w-4 h-4 rounded-full bg-lab-panel border-2 border-lab-cyan group-hover:scale-125 group-hover:bg-lab-cyan transition-all duration-300 shadow-lab-glow-cyan flex items-center justify-center">
-                  <span className="absolute w-full h-full rounded-full bg-lab-cyan opacity-40 animate-ping" />
-                </div>
+                {/* Animated Milestone Node */}
+                <button
+                  type="button"
+                  onClick={() => toggleExpand(internship.id)}
+                  aria-label={`Toggle milestone ${internship.milestoneCode}: ${internship.organization}`}
+                  className="absolute -left-[32px] sm:-left-[48px] top-5 w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-lab-panel border-2 flex items-center justify-center transition-all duration-300 group-hover:scale-110 cursor-pointer z-10"
+                  style={{
+                    borderColor: internship.hex,
+                    boxShadow: `0 0 18px ${internship.hex}66`,
+                  }}
+                >
+                  <span
+                    className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full animate-pulse"
+                    style={{ backgroundColor: internship.hex }}
+                  />
+                </button>
 
-                <GlassCard glow={internship.badgeColor} padding="md" className="border-lab-border hover:border-lab-border-highlight">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-lab-border">
+                <TiltCard glow={internship.badgeColor} padding="md" maxTilt={4}>
+                  <button
+                    type="button"
+                    onClick={() => toggleExpand(internship.id)}
+                    className="w-full text-left flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer"
+                    aria-expanded={isExpanded}
+                  >
                     <div>
-                      <h3 className="text-lg sm:text-xl font-bold font-mono text-lab-text-primary">
+                      <div className="flex items-center gap-2 mb-1">
+                        <span
+                          className="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full border"
+                          style={{
+                            color: internship.hex,
+                            borderColor: `${internship.hex}50`,
+                            backgroundColor: `${internship.hex}15`,
+                          }}
+                        >
+                          {internship.milestoneCode}
+                        </span>
+                        <Badge variant={internship.badgeColor} size="sm">
+                          INTERNSHIP
+                        </Badge>
+                      </div>
+                      <h3 className="font-display text-lg sm:text-xl font-bold text-lab-text-primary group-hover:text-lab-cyan transition-colors">
                         {internship.role}
                       </h3>
                       <div className="flex items-center gap-2 mt-1">
-                        <Building2 className={`w-3.5 h-3.5 ${internship.accentClass}`} />
+                        <Building2 className={cn('w-3.5 h-3.5', internship.accentClass)} />
                         <span className="text-sm font-semibold font-mono text-lab-cyan">
                           {internship.organization}
                         </span>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-2">
-                      <div className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-lab-panel border border-lab-border text-xs font-mono text-lab-text-secondary">
+                    <div className="flex items-center gap-2 shrink-0">
+                      <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-lab-bg/70 border border-lab-border text-xs font-mono text-lab-text-secondary">
                         <Calendar className="w-3.5 h-3.5 text-lab-cyan" />
                         <span>{internship.duration}</span>
                       </div>
-                      <Badge variant={internship.badgeColor} size="sm">
-                        INTERNSHIP
-                      </Badge>
+                      <motion.div
+                        animate={{ rotate: isExpanded ? 180 : 0 }}
+                        transition={{ duration: 0.2 }}
+                        className="w-8 h-8 rounded-xl bg-lab-bg/70 border border-lab-border flex items-center justify-center text-lab-text-secondary"
+                      >
+                        <ChevronDown className="w-4 h-4" />
+                      </motion.div>
                     </div>
-                  </div>
+                  </button>
 
-                  {/* Concise Responsibilities */}
-                  <div className="space-y-2 mb-6">
-                    {internship.responsibilities.map((resp, rIdx) => (
-                      <div key={rIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-lab-text-secondary leading-relaxed">
-                        <ChevronRight className={`w-4 h-4 shrink-0 mt-0.5 ${internship.accentClass}`} />
-                        <span>{resp}</span>
-                      </div>
-                    ))}
-                  </div>
+                  <AnimatePresence initial={false}>
+                    {isExpanded && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: 'auto' }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.28, ease: 'easeInOut' }}
+                        className="overflow-hidden"
+                      >
+                        <div className="pt-4 mt-4 border-t border-lab-border/70">
+                          <div className="space-y-2 mb-5">
+                            {internship.responsibilities.map((resp, rIdx) => (
+                              <div
+                                key={rIdx}
+                                className="flex items-start gap-2.5 text-xs sm:text-sm text-lab-text-secondary leading-relaxed"
+                              >
+                                <ChevronRight
+                                  className={cn('w-4 h-4 shrink-0 mt-0.5', internship.accentClass)}
+                                />
+                                <span>{resp}</span>
+                              </div>
+                            ))}
+                          </div>
 
-                  {/* Technologies Used */}
-                  <div className="pt-3 border-t border-lab-border/60 flex flex-wrap gap-2 items-center">
-                    <span className="text-[11px] font-mono text-lab-text-muted mr-1">TECH:</span>
-                    {internship.technologies.map((tech, tIdx) => (
-                      <Badge key={tIdx} variant="outline" size="sm">
-                        {tech}
-                      </Badge>
-                    ))}
-                  </div>
-                </GlassCard>
+                          <div className="pt-3 border-t border-lab-border/60 flex flex-wrap gap-2 items-center">
+                            <span className="text-[10px] font-mono text-lab-text-muted mr-1">
+                              STACK:
+                            </span>
+                            {internship.technologies.map((tech) => (
+                              <Badge key={tech} variant="outline" size="sm">
+                                {tech}
+                              </Badge>
+                            ))}
+                          </div>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </TiltCard>
               </motion.div>
-            ))}
-          </div>
+            );
+          })}
         </div>
-
       </Container>
     </section>
   );

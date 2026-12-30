@@ -1,66 +1,76 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { cn } from '../../utils/cn';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 /**
- * SectionHeading component for technical "Digital Developer Lab" sections.
- * Features a monospaced code badge tag, title, optional description, and action slot.
+ * Animated SectionHeading with futuristic monospace badge, Space Grotesk title,
+ * and glowing divider accent.
  */
 export const SectionHeading = ({
   tag = '',
   title,
   subtitle = '',
   description = '',
-  align = 'left', // 'left' | 'center'
+  align = 'left',
   action = null,
   className = '',
 }) => {
   const isCenter = align === 'center';
+  const prefersReducedMotion = useReducedMotion();
 
   return (
-    <div
+    <motion.div
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-50px' }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
       className={cn(
-        'mb-4 sm:mb-6 flex flex-col',
+        'mb-6 sm:mb-8 flex flex-col',
         isCenter ? 'items-center text-center' : 'items-start text-left',
         action && !isCenter ? 'md:flex-row md:items-end md:justify-between' : '',
         className
       )}
     >
       <div className={cn('max-w-2xl', isCenter ? 'mx-auto' : '')}>
-        {/* Technical code badge tag */}
         {tag && (
-          <div className="inline-flex items-center gap-2 mb-3 px-2.5 py-1 rounded-md bg-lab-panel border border-lab-border text-xs font-mono text-lab-cyan tracking-wider uppercase">
+          <div className="inline-flex items-center gap-2 mb-3 px-3 py-1 rounded-full bg-lab-panel/90 border border-sky-400/30 text-[11px] font-mono text-lab-cyan tracking-widest uppercase shadow-[0_0_16px_-6px_rgba(56,189,248,0.4)]">
             <span className="w-1.5 h-1.5 rounded-full bg-lab-cyan animate-pulse-subtle" />
             <span>{tag}</span>
           </div>
         )}
 
-        {/* Primary Title */}
-        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-lab-text-primary">
+        <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-lab-text-primary leading-tight">
           {title}
         </h2>
 
-        {/* Optional Subtitle / Kicker */}
+        {/* Neon accent underline */}
+        <div
+          className={cn(
+            'mt-2.5 h-[2px] w-16 rounded-full bg-gradient-to-r from-sky-400 via-indigo-400 to-purple-500',
+            isCenter ? 'mx-auto' : ''
+          )}
+        />
+
         {subtitle && (
-          <p className="mt-2 text-base sm:text-lg font-medium text-lab-cyan">
+          <p className="mt-3 text-sm sm:text-base font-medium text-lab-cyan font-mono">
             {subtitle}
           </p>
         )}
 
-        {/* Description Text */}
         {description && (
-          <p className="mt-3 text-sm sm:text-base text-lab-text-secondary leading-relaxed">
+          <p className="mt-2.5 text-sm sm:text-base text-lab-text-secondary leading-relaxed">
             {description}
           </p>
         )}
       </div>
 
-      {/* Optional Right Action Element */}
       {action && (
         <div className={cn('mt-4 md:mt-0 shrink-0', isCenter ? 'mt-6' : '')}>
           {action}
         </div>
       )}
-    </div>
+    </motion.div>
   );
 };
 

@@ -4,14 +4,14 @@ import { Button } from './Button';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 /**
- * MagneticButton component providing smooth micro-interactive cursor magnetism.
- * Respects OS reduced-motion accessibility rules by falling back to standard button behavior.
+ * MagneticButton component providing smooth cursor magnetism around CTA buttons.
  */
 export const MagneticButton = ({
   children,
-  strength = 0.2, // Magnet pull strength (0.1 to 0.5)
+  strength = 0.24,
   disabled = false,
   className = '',
+  wrapperClassName = '',
   ...props
 }) => {
   const buttonRef = useRef(null);
@@ -20,6 +20,7 @@ export const MagneticButton = ({
 
   const handleMouseMove = (e) => {
     if (prefersReducedMotion || disabled || !buttonRef.current) return;
+    if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return;
     const { clientX, clientY } = e;
     const { left, top, width, height } = buttonRef.current.getBoundingClientRect();
     const middleX = clientX - (left + width / 2);
@@ -45,8 +46,8 @@ export const MagneticButton = ({
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       animate={{ x: position.x, y: position.y }}
-      transition={{ type: 'spring', stiffness: 200, damping: 15, mass: 0.1 }}
-      className="inline-block"
+      transition={{ type: 'spring', stiffness: 260, damping: 18, mass: 0.2 }}
+      className={wrapperClassName || 'inline-block'}
     >
       <Button disabled={disabled} className={className} {...props}>
         {children}

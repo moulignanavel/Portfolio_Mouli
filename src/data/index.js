@@ -1,9 +1,10 @@
 /**
- * Developer Data Registry (Phase 1 Placeholder)
- * Personal developer data will be structured in future phases.
+ * Developer Data Registry
  */
 export const SYSTEM_CONFIG = {
-  version: '1.0.0-phase1',
-  theme: 'Digital Developer Lab',
+  version: '2.0.0-universe',
+  theme: 'Futuristic Developer Universe',
   developerRole: 'Java Full Stack Developer & IT Student',
 };
+
+export * from './portfolioData';

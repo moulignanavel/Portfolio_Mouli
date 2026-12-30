@@ -1,152 +1,176 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useEffect, useRef, useState } from 'react';
+import { motion, useInView } from 'framer-motion';
 import { Container } from '../components/common/Container';
 import { SectionHeading } from '../components/common/SectionHeading';
-import { GlassCard } from '../components/common/GlassCard';
+import { TiltCard } from '../components/common/TiltCard';
 import { Badge } from '../components/common/Badge';
-import { 
-  GraduationCap, 
-  Calendar, 
-  Building2, 
-  Award, 
-  CheckCircle2, 
-  BookOpen
+import {
+  GraduationCap,
+  Calendar,
+  Building2,
+  Award,
+  CheckCircle2,
+  BookOpen,
 } from 'lucide-react';
+import { EDUCATION_HISTORY } from '../data/portfolioData';
+import { useReducedMotion } from '../hooks/useReducedMotion';
+import { cn } from '../utils/cn';
 
-const EDUCATION_HISTORY = [
-  {
-    id: 'btech-it',
-    degree: 'B.Tech — Information Technology',
-    institution: 'Mailam Engineering College, Mailam, Tamil Nadu',
-    timeline: 'Expected Graduation: 2027',
-    metricLabel: 'CGPA',
-    metricValue: '8.81 / 10 (Up to 6th Sem)',
-    badgeText: 'UNDERGRADUATE DEGREE',
-    badgeColor: 'cyan',
-    accentClass: 'text-lab-cyan',
-    icon: GraduationCap,
-    highlights: [
-      'Specializing in Java Full Stack Development, Data Structures, and Database Systems.',
-      'Active student contributor and department Class Representative.'
-    ]
-  },
-  {
-    id: 'hsc-school',
-    degree: 'HSC — Higher Secondary Certificate',
-    institution: 'TAS Higher Secondary School, Sedarapet, Puducherry',
-    timeline: '2021 – 2023',
-    metricLabel: 'Percentage',
-    metricValue: '87.5%',
-    badgeText: 'HIGHER SECONDARY',
-    badgeColor: 'emerald',
-    accentClass: 'text-emerald-400',
-    icon: BookOpen,
-    highlights: [
-      'Completed Higher Secondary Education with focus on Physics, Chemistry, and Mathematics.',
-      'Achieved strong academic standing with 87.5% distinction.'
-    ]
-  }
-];
+const ICONS = {
+  GraduationCap,
+  BookOpen,
+};
 
-/**
- * Education Section Component matching the Digital Developer Lab design system.
- * Showcases B.Tech (Mailam Engineering College, 2027, CGPA 8.88)
- * and HSC (TAS English Higher Secondary School, 2021-2023, 87.5%).
- */
+const AnimatedScore = ({ target, decimals = 2, suffix = '' }) => {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: '-40px' });
+  const prefersReducedMotion = useReducedMotion();
+  const [val, setVal] = useState(prefersReducedMotion ? target : 0);
+
+  useEffect(() => {
+    if (!inView) return;
+    if (prefersReducedMotion) {
+      setVal(target);
+      return;
+    }
+
+    const start = performance.now();
+    const duration = 900;
+    let rafId = null;
+
+    const tick = (now) => {
+      const p = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      setVal(target * eased);
+      if (p < 1) rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, [inView, target, prefersReducedMotion]);
+
+  return (
+    <span ref={ref}>
+      {val.toFixed(decimals)}
+      {suffix}
+    </span>
+  );
+};
+
 export const Education = React.memo(() => {
   return (
-    <section id="education" className="scroll-mt-24 py-6 sm:py-8 relative overflow-hidden">
-      {/* Background Ambient Glows */}
-      <div className="absolute top-1/4 left-1/3 w-80 h-80 bg-lab-cyan/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 right-1/4 w-96 h-96 bg-lab-indigo/5 rounded-full blur-3xl pointer-events-none" />
-
+    <section id="education" className="scroll-mt-24 py-10 sm:py-14 relative overflow-hidden">
       <Container>
-        {/* Section Heading */}
         <SectionHeading
           tag="// 07. ACADEMIC_BACKGROUND"
           title="Education"
           subtitle="Academic Qualifications & Performance Metrics"
-          description="Formal academic qualification timeline in Information Technology and Secondary Education."
+          description="Formal academic timeline in Information Technology and Higher Secondary Education."
         />
 
-        {/* Education Timeline Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
           {EDUCATION_HISTORY.map((item, index) => {
-            const Icon = item.icon;
+            const Icon = ICONS[item.iconName] || GraduationCap;
+            const pct = Math.min(100, (item.metricNumeric / item.metricMax) * 100);
+            const decimals = item.metricMax === 10 ? 2 : 1;
 
             return (
               <motion.div
                 key={item.id}
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.38, delay: index * 0.08, ease: [0.21, 0.47, 0.32, 0.98] }}
+                transition={{
+                  duration: 0.4,
+                  delay: index * 0.08,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
               >
-                <GlassCard
-                  glow={item.badgeColor}
-                  padding="lg"
-                  className="h-full flex flex-col justify-between hover:-translate-y-1 transition-all duration-300 border-lab-border hover:border-lab-border-highlight"
-                >
+                <TiltCard glow={item.badgeColor} padding="lg" maxTilt={6} className="h-full">
                   <div>
-                    {/* Header Row: Degree Icon & Type Badge */}
                     <div className="flex items-center justify-between gap-3 mb-4 pb-3 border-b border-lab-border">
-                      <div className="w-11 h-11 rounded-lab bg-lab-panel border border-lab-border flex items-center justify-center shadow-sm">
-                        <Icon className={`w-5 h-5 ${item.accentClass}`} />
+                      <div
+                        className="w-11 h-11 rounded-xl border flex items-center justify-center"
+                        style={{
+                          backgroundColor: `${item.hex}18`,
+                          borderColor: `${item.hex}55`,
+                        }}
+                      >
+                        <Icon className={cn('w-5 h-5', item.accentClass)} />
                       </div>
                       <Badge variant={item.badgeColor} size="sm">
                         {item.badgeText}
                       </Badge>
                     </div>
 
-                    {/* Degree Title */}
-                    <h3 className="text-xl font-bold font-mono text-lab-text-primary mb-2">
+                    <h3 className="font-display text-xl font-bold text-lab-text-primary mb-2">
                       {item.degree}
                     </h3>
 
-                    {/* Institution Name */}
                     <div className="flex items-center gap-2 mb-2">
-                      <Building2 className={`w-4 h-4 ${item.accentClass}`} />
+                      <Building2 className={cn('w-4 h-4 shrink-0', item.accentClass)} />
                       <span className="text-sm font-semibold font-mono text-lab-cyan">
                         {item.institution}
                       </span>
                     </div>
 
-                    {/* Timeline / Year */}
-                    <div className="flex items-center gap-2 mb-6 text-xs font-mono text-lab-text-secondary">
+                    <div className="flex items-center gap-2 mb-5 text-xs font-mono text-lab-text-secondary">
                       <Calendar className="w-3.5 h-3.5 text-lab-text-muted" />
                       <span>{item.timeline}</span>
                     </div>
 
-                    {/* Academic Metric Box (CGPA / Percentage) */}
-                    <div className="p-3.5 rounded bg-lab-subtle border border-lab-border/60 flex items-center justify-between mb-6">
-                      <span className="text-xs font-mono text-lab-text-muted uppercase tracking-wider">
-                        {item.metricLabel}:
-                      </span>
-                      <div className="flex items-center gap-2">
-                        <Award className={`w-4 h-4 ${item.accentClass}`} />
-                        <span className={`text-base font-extrabold font-mono ${item.accentClass}`}>
-                          {item.metricValue}
+                    {/* Real Academic Score Gauge */}
+                    <div className="p-4 rounded-xl bg-lab-bg/65 border border-lab-border/80 mb-5">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-xs font-mono text-lab-text-muted uppercase tracking-wider">
+                          {item.metricLabel}:
                         </span>
+                        <div className="flex items-center gap-2">
+                          <Award className={cn('w-4 h-4', item.accentClass)} />
+                          <span className={cn('text-base font-extrabold font-mono', item.accentClass)}>
+                            <AnimatedScore
+                              target={item.metricNumeric}
+                              decimals={decimals}
+                              suffix={item.metricSuffix}
+                            />
+                          </span>
+                        </div>
+                      </div>
+                      <div className="h-2 rounded-full bg-lab-panel overflow-hidden border border-lab-border/60">
+                        <motion.div
+                          initial={{ width: 0 }}
+                          whileInView={{ width: `${pct}%` }}
+                          viewport={{ once: true }}
+                          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+                          className="h-full rounded-full"
+                          style={{
+                            background: `linear-gradient(90deg, ${item.hex}, #818CF8)`,
+                            boxShadow: `0 0 12px ${item.hex}88`,
+                          }}
+                        />
                       </div>
                     </div>
 
-                    {/* Concise Summary Highlights */}
                     <div className="space-y-2">
                       {item.highlights.map((highlight, hIdx) => (
-                        <div key={hIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-lab-text-secondary leading-relaxed">
-                          <CheckCircle2 className={`w-4 h-4 shrink-0 mt-0.5 ${item.accentClass}`} />
+                        <div
+                          key={hIdx}
+                          className="flex items-start gap-2.5 text-xs sm:text-sm text-lab-text-secondary leading-relaxed"
+                        >
+                          <CheckCircle2 className={cn('w-4 h-4 shrink-0 mt-0.5', item.accentClass)} />
                           <span>{highlight}</span>
                         </div>
                       ))}
                     </div>
                   </div>
 
-                  {/* Verified Footer */}
                   <div className="mt-6 pt-3 border-t border-lab-border/60 flex items-center justify-between text-[11px] font-mono text-lab-text-muted">
                     <span>ACADEMIC_RECORD</span>
-                    <span className={item.accentClass}>VERIFIED</span>
+                    <span className={cn('font-semibold', item.accentClass)}>VERIFIED</span>
                   </div>
-                </GlassCard>
+                </TiltCard>
               </motion.div>
             );
           })}

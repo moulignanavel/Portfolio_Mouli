@@ -3,41 +3,42 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Container } from '../components/common/Container';
 import { SectionHeading } from '../components/common/SectionHeading';
 import { GlassCard } from '../components/common/GlassCard';
+import { TiltCard } from '../components/common/TiltCard';
 import { Badge } from '../components/common/Badge';
-import { Button } from '../components/common/Button';
+import { MagneticButton } from '../components/common/MagneticButton';
 import { IconButton } from '../components/common/IconButton';
-import { 
-  Mail, 
-  Linkedin, 
-  Github, 
-  Send, 
-  Check, 
-  Copy, 
+import {
+  Mail,
+  Linkedin,
+  Github,
+  Send,
+  Check,
+  Copy,
   MessageSquare,
   User,
   AtSign,
-  ExternalLink
+  ExternalLink,
 } from 'lucide-react';
+import { PERSONAL_INFO } from '../data/portfolioData';
+import { useGamification } from '../context/GamificationContext';
 
 /**
- * Contact Section Component matching the Digital Developer Lab design system.
- * Fully interactive UI contact form and personal networks card.
+ * Contact Section Component preserving 100% of Web3Forms integration,
+ * honeypot spam check, clipboard copy, and real social links.
  */
 export const Contact = () => {
+  const { unlockAchievement } = useGamification();
   const [copiedEmail, setCopiedEmail] = useState(false);
-  const [formState, setFormState] = useState({ name: '', email: '', message: '' });
+  const [formState, setFormState] = useState({ name: '', email: '', message: '', botcheck: false });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
 
-  const emailAddress = 'moulignanavel@gmail.com';
-  const linkedinUrl = 'https://www.linkedin.com/in/mowleeswaran-g-12053b299';
-  const githubUrl = 'https://github.com/moulignanavel';
-
   const handleCopyEmail = (e) => {
     e.stopPropagation();
-    navigator.clipboard.writeText(emailAddress);
+    navigator.clipboard?.writeText?.(PERSONAL_INFO.email);
     setCopiedEmail(true);
+    unlockAchievement('signal_sender');
     setTimeout(() => setCopiedEmail(false), 2500);
   };
 
@@ -46,10 +47,7 @@ export const Contact = () => {
     setErrorMessage('');
     setSubmitted(false);
 
-    if (formState.botcheck) {
-      // Spam bot detected via honeypot field
-      return;
-    }
+    if (formState.botcheck) return;
 
     const name = formState.name.trim();
     const email = formState.email.trim();
@@ -62,7 +60,9 @@ export const Contact = () => {
 
     const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
     if (!accessKey) {
-      setErrorMessage('Web3Forms access key is missing. Please set VITE_WEB3FORMS_ACCESS_KEY in your .env file.');
+      setErrorMessage(
+        'Web3Forms access key is missing. Please set VITE_WEB3FORMS_ACCESS_KEY in your .env file.'
+      );
       return;
     }
 
@@ -77,9 +77,9 @@ export const Contact = () => {
         },
         body: JSON.stringify({
           access_key: accessKey,
-          name: name,
-          email: email,
-          message: message,
+          name,
+          email,
+          message,
           botcheck: false,
           subject: `New Portfolio Message from ${name}`,
         }),
@@ -89,6 +89,7 @@ export const Contact = () => {
 
       if (data.success) {
         setSubmitted(true);
+        unlockAchievement('signal_sender');
         setFormState({ name: '', email: '', message: '', botcheck: false });
         setTimeout(() => setSubmitted(false), 5000);
       } else {
@@ -103,50 +104,45 @@ export const Contact = () => {
   };
 
   return (
-    <section id="contact" className="scroll-mt-24 py-6 sm:py-8 relative overflow-hidden">
-      {/* Background Ambient Glows */}
-      <div className="absolute top-1/4 left-10 w-96 h-96 bg-lab-cyan/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-96 h-96 bg-lab-indigo/5 rounded-full blur-3xl pointer-events-none" />
-
+    <section id="contact" className="scroll-mt-24 py-10 sm:py-14 relative overflow-hidden">
       <Container>
-        {/* Section Heading */}
         <SectionHeading
-          tag="// 08. CONTACT"
+          tag="// 08. COMMS_CONSOLE"
           title="Let's Connect"
           subtitle="Have an opportunity, project, or idea? I'd love to hear from you."
         />
 
-        {/* Contact Layout Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-          
-          {/* Left Column: Direct Contact Info & Availability */}
-          <motion.div 
-            className="lg:col-span-5 space-y-6"
-            initial={{ opacity: 0, x: -16 }}
+          {/* Left Column: Direct Contact Channels */}
+          <motion.div
+            className="lg:col-span-5 space-y-4"
+            initial={{ opacity: 0, x: -18 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.38, ease: [0.21, 0.47, 0.32, 0.98] }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           >
-            {/* Availability Badge Card */}
-            <GlassCard glow="cyan" padding="md" className="border-lab-border hover:border-lab-border-highlight">
+            <GlassCard glow="emerald" padding="md">
               <div className="flex items-center gap-3">
-                <div className="w-2.5 h-2.5 rounded-full bg-lab-cyan animate-pulse" />
-                <span className="font-mono text-xs text-lab-cyan font-bold tracking-wider uppercase">
-                  Open to internships & full-time opportunities
+                <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_10px_rgba(52,211,153,0.9)] shrink-0" />
+                <span className="font-mono text-xs text-emerald-400 font-bold tracking-wider uppercase">
+                  {PERSONAL_INFO.availabilityText}
                 </span>
               </div>
             </GlassCard>
 
-            {/* Direct Contact Cards */}
-            <div className="space-y-4">
-              
-              {/* Email Contact Card */}
-              <div 
-                onClick={() => window.open(`mailto:${emailAddress}`)}
-                className="group relative p-4 rounded-lab bg-lab-panel border border-lab-border hover:border-lab-cyan/35 hover:shadow-lab-glow-cyan transition-all duration-300 cursor-pointer flex items-center justify-between gap-4"
+            {/* Email Card */}
+            <TiltCard glow="cyan" padding="sm" maxTilt={5}>
+              <div
+                onClick={() => window.open(`mailto:${PERSONAL_INFO.email}`)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') window.open(`mailto:${PERSONAL_INFO.email}`);
+                }}
+                className="flex items-center justify-between gap-3 cursor-pointer"
               >
-                <div className="flex items-center gap-4 min-w-0">
-                  <div className="w-10 h-10 rounded-lab bg-lab-subtle border border-lab-border flex items-center justify-center text-lab-cyan group-hover:border-lab-cyan/40 transition-colors shrink-0">
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <div className="w-10 h-10 rounded-xl bg-lab-bg/70 border border-sky-400/35 flex items-center justify-center text-lab-cyan shrink-0">
                     <Mail className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
@@ -154,102 +150,108 @@ export const Contact = () => {
                       DIRECT_EMAIL
                     </span>
                     <span className="font-mono text-xs sm:text-sm font-semibold text-lab-text-primary group-hover:text-lab-cyan transition-colors break-all">
-                      {emailAddress}
+                      {PERSONAL_INFO.email}
                     </span>
                   </div>
                 </div>
-                <div className="flex items-center gap-2">
-                  <IconButton
-                    icon={copiedEmail ? Check : Copy}
-                    label="Copy Email"
-                    onClick={handleCopyEmail}
-                    className={copiedEmail ? 'text-emerald-400 border-emerald-500/40 bg-emerald-500/10' : 'bg-lab-subtle'}
-                  />
-                </div>
+                <IconButton
+                  icon={copiedEmail ? Check : Copy}
+                  label="Copy Email"
+                  onClick={handleCopyEmail}
+                  className={
+                    copiedEmail
+                      ? 'text-emerald-400 border-emerald-500/40 bg-emerald-500/10 shrink-0'
+                      : 'bg-lab-bg/70 shrink-0'
+                  }
+                />
               </div>
+            </TiltCard>
 
-              {/* LinkedIn Contact Card */}
-              <a 
-                href={linkedinUrl}
+            {/* LinkedIn Card */}
+            <TiltCard glow="indigo" padding="sm" maxTilt={5}>
+              <a
+                href={PERSONAL_INFO.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative p-4 rounded-lab bg-lab-panel border border-lab-border hover:border-lab-cyan/35 hover:shadow-lab-glow-cyan transition-all duration-300 flex items-center justify-between gap-4"
+                className="flex items-center justify-between gap-3"
               >
-                <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 rounded-lab bg-lab-subtle border border-lab-border flex items-center justify-center text-lab-cyan group-hover:border-lab-cyan/40 transition-colors">
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <div className="w-10 h-10 rounded-xl bg-lab-bg/70 border border-indigo-400/35 flex items-center justify-center text-indigo-400 shrink-0">
                     <Linkedin className="w-5 h-5" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <span className="block text-[10px] font-mono text-lab-text-muted uppercase tracking-wider">
                       LINKEDIN
                     </span>
-                    <span className="font-mono text-sm font-semibold text-lab-text-primary group-hover:text-lab-cyan transition-colors">
+                    <span className="font-mono text-xs sm:text-sm font-semibold text-lab-text-primary group-hover:text-indigo-300 transition-colors truncate block">
                       mowleeswaran-g-12053b299
                     </span>
                   </div>
                 </div>
-                <div className="w-8 h-8 rounded-lab bg-lab-subtle border border-lab-border flex items-center justify-center text-lab-text-muted group-hover:text-lab-cyan group-hover:border-lab-cyan/40 transition-all">
+                <div className="w-9 h-9 rounded-xl bg-lab-bg/70 border border-lab-border flex items-center justify-center text-lab-text-muted group-hover:text-indigo-300 group-hover:border-indigo-400/45 transition-all shrink-0">
                   <ExternalLink className="w-4 h-4" />
                 </div>
               </a>
+            </TiltCard>
 
-              {/* GitHub Contact Card */}
-              <a 
-                href={githubUrl}
+            {/* GitHub Card */}
+            <TiltCard glow="purple" padding="sm" maxTilt={5}>
+              <a
+                href={PERSONAL_INFO.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative p-4 rounded-lab bg-lab-panel border border-lab-border hover:border-lab-cyan/35 hover:shadow-lab-glow-cyan transition-all duration-300 flex items-center justify-between gap-4"
+                className="flex items-center justify-between gap-3"
               >
-                <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 rounded-lab bg-lab-subtle border border-lab-border flex items-center justify-center text-lab-cyan group-hover:border-lab-cyan/40 transition-colors">
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <div className="w-10 h-10 rounded-xl bg-lab-bg/70 border border-purple-400/35 flex items-center justify-center text-purple-400 shrink-0">
                     <Github className="w-5 h-5" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <span className="block text-[10px] font-mono text-lab-text-muted uppercase tracking-wider">
                       GITHUB
                     </span>
-                    <span className="font-mono text-sm font-semibold text-lab-text-primary group-hover:text-lab-cyan transition-colors">
+                    <span className="font-mono text-xs sm:text-sm font-semibold text-lab-text-primary group-hover:text-purple-300 transition-colors truncate block">
                       moulignanavel
                     </span>
                   </div>
                 </div>
-                <div className="w-8 h-8 rounded-lab bg-lab-subtle border border-lab-border flex items-center justify-center text-lab-text-muted group-hover:text-lab-cyan group-hover:border-lab-cyan/40 transition-all">
+                <div className="w-9 h-9 rounded-xl bg-lab-bg/70 border border-lab-border flex items-center justify-center text-lab-text-muted group-hover:text-purple-300 group-hover:border-purple-400/45 transition-all shrink-0">
                   <ExternalLink className="w-4 h-4" />
                 </div>
               </a>
-
-            </div>
+            </TiltCard>
           </motion.div>
 
-          {/* Right Column: Clean Interactive Contact Form UI */}
-          <motion.div 
+          {/* Right Column: Interactive Web3Forms Console */}
+          <motion.div
             className="lg:col-span-7"
-            initial={{ opacity: 0, x: 16 }}
+            initial={{ opacity: 0, x: 18 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.38, delay: 0.08, ease: [0.21, 0.47, 0.32, 0.98] }}
+            transition={{ duration: 0.4, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
           >
-            <GlassCard padding="lg" className="border-lab-border hover:border-lab-border-highlight relative">
+            <GlassCard glow="cyan" padding="lg" hoverEffect={false}>
               <div className="flex items-center justify-between pb-4 mb-6 border-b border-lab-border">
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2.5">
                   <MessageSquare className="w-4 h-4 text-lab-cyan" />
-                  <h3 className="font-mono text-base font-bold text-lab-text-primary">
+                  <h3 className="font-display text-base sm:text-lg font-bold text-lab-text-primary">
                     Send a Direct Message
                   </h3>
                 </div>
-                <Badge variant="cyan" size="sm" dot>WEB3FORMS</Badge>
+                <Badge variant="cyan" size="sm" dot>
+                  WEB3FORMS
+                </Badge>
               </div>
 
-              {/* Submission Success Toast */}
               <AnimatePresence>
                 {submitted && (
                   <motion.div
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
-                    className="mb-6 p-4 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono flex items-center gap-3"
+                    className="mb-5 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/35 text-emerald-400 text-xs font-mono flex items-center gap-3"
                   >
-                    <Check className="w-5 h-5 shrink-0 text-emerald-400" />
+                    <Check className="w-5 h-5 shrink-0" />
                     <div>
                       <span className="font-bold block">MESSAGE_SENT_SUCCESSFULLY</span>
                       <span>Thank you for reaching out! Your message has been sent directly to my inbox.</span>
@@ -258,16 +260,17 @@ export const Contact = () => {
                 )}
               </AnimatePresence>
 
-              {/* Submission Error Toast */}
               <AnimatePresence>
                 {errorMessage && (
                   <motion.div
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
-                    className="mb-6 p-4 rounded bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-mono flex items-center gap-3"
+                    className="mb-5 p-4 rounded-xl bg-rose-500/10 border border-rose-500/35 text-rose-400 text-xs font-mono flex items-center gap-3"
                   >
-                    <div className="w-5 h-5 rounded-full bg-rose-500/20 flex items-center justify-center shrink-0 font-bold">!</div>
+                    <div className="w-5 h-5 rounded-full bg-rose-500/20 flex items-center justify-center shrink-0 font-bold">
+                      !
+                    </div>
                     <div>
                       <span className="font-bold block">SUBMISSION_ERROR</span>
                       <span>{errorMessage}</span>
@@ -276,9 +279,7 @@ export const Contact = () => {
                 )}
               </AnimatePresence>
 
-              {/* Form Controls */}
               <form onSubmit={handleSubmit} className="space-y-5">
-                {/* Web3Forms Honeypot Botcheck Field */}
                 <input
                   type="checkbox"
                   name="botcheck"
@@ -286,12 +287,15 @@ export const Contact = () => {
                   autoComplete="off"
                   className="hidden"
                   style={{ display: 'none' }}
-                  checked={formState.botcheck || false}
+                  checked={Boolean(formState.botcheck)}
                   onChange={(e) => setFormState({ ...formState, botcheck: e.target.checked })}
                 />
-                {/* Name Input */}
+
                 <div>
-                  <label className="block text-xs font-mono text-lab-text-secondary uppercase tracking-wider mb-2">
+                  <label
+                    htmlFor="contact-name"
+                    className="block text-xs font-mono text-lab-text-secondary uppercase tracking-wider mb-2"
+                  >
                     Your Name <span className="text-rose-400">*</span>
                   </label>
                   <div className="relative">
@@ -299,19 +303,22 @@ export const Contact = () => {
                       <User className="w-4 h-4" />
                     </div>
                     <input
+                      id="contact-name"
                       type="text"
                       required
                       placeholder="e.g. Alex Morgan"
                       value={formState.name}
                       onChange={(e) => setFormState({ ...formState, name: e.target.value })}
-                      className="w-full pl-10 pr-4 py-3 rounded-lab bg-lab-subtle border border-lab-border focus:border-lab-cyan focus:ring-1 focus:ring-lab-cyan text-sm text-lab-text-primary placeholder:text-lab-text-muted transition-all font-sans outline-none"
+                      className="w-full pl-10 pr-4 py-3 rounded-xl bg-lab-bg/70 border border-lab-border focus:border-sky-400 focus:ring-2 focus:ring-sky-400/25 text-sm text-lab-text-primary placeholder:text-lab-text-muted transition-all font-sans outline-none"
                     />
                   </div>
                 </div>
 
-                {/* Email Input */}
                 <div>
-                  <label className="block text-xs font-mono text-lab-text-secondary uppercase tracking-wider mb-2">
+                  <label
+                    htmlFor="contact-email"
+                    className="block text-xs font-mono text-lab-text-secondary uppercase tracking-wider mb-2"
+                  >
                     Your Email Address <span className="text-rose-400">*</span>
                   </label>
                   <div className="relative">
@@ -319,50 +326,52 @@ export const Contact = () => {
                       <AtSign className="w-4 h-4" />
                     </div>
                     <input
+                      id="contact-email"
                       type="email"
                       required
                       placeholder="alex.morgan@company.com"
                       value={formState.email}
                       onChange={(e) => setFormState({ ...formState, email: e.target.value })}
-                      className="w-full pl-10 pr-4 py-3 rounded-lab bg-lab-subtle border border-lab-border focus:border-lab-cyan focus:ring-1 focus:ring-lab-cyan text-sm text-lab-text-primary placeholder:text-lab-text-muted transition-all font-sans outline-none"
+                      className="w-full pl-10 pr-4 py-3 rounded-xl bg-lab-bg/70 border border-lab-border focus:border-sky-400 focus:ring-2 focus:ring-sky-400/25 text-sm text-lab-text-primary placeholder:text-lab-text-muted transition-all font-sans outline-none"
                     />
                   </div>
                 </div>
 
-                {/* Message Input */}
                 <div>
-                  <label className="block text-xs font-mono text-lab-text-secondary uppercase tracking-wider mb-2">
+                  <label
+                    htmlFor="contact-message"
+                    className="block text-xs font-mono text-lab-text-secondary uppercase tracking-wider mb-2"
+                  >
                     Message <span className="text-rose-400">*</span>
                   </label>
                   <textarea
+                    id="contact-message"
                     required
                     rows={5}
                     placeholder="Write your message here..."
                     value={formState.message}
                     onChange={(e) => setFormState({ ...formState, message: e.target.value })}
-                    className="w-full p-3.5 rounded-lab bg-lab-subtle border border-lab-border focus:border-lab-cyan focus:ring-1 focus:ring-lab-cyan text-sm text-lab-text-primary placeholder:text-lab-text-muted transition-all font-sans outline-none resize-none"
+                    className="w-full p-3.5 rounded-xl bg-lab-bg/70 border border-lab-border focus:border-sky-400 focus:ring-2 focus:ring-sky-400/25 text-sm text-lab-text-primary placeholder:text-lab-text-muted transition-all font-sans outline-none resize-none"
                   />
                 </div>
 
-                {/* Submit Button */}
-                <div className="pt-2">
-                  <Button
-                    type="submit"
-                    variant="primary"
-                    size="lg"
-                    disabled={isSubmitting}
-                    loading={isSubmitting}
-                    icon={Send}
-                    iconPosition="right"
-                    className="w-full justify-center disabled:opacity-60 disabled:cursor-not-allowed"
-                  >
-                    {isSubmitting ? 'Sending Message...' : 'Send Message'}
-                  </Button>
-                </div>
+                <MagneticButton
+                  type="submit"
+                  variant="primary"
+                  size="lg"
+                  disabled={isSubmitting}
+                  loading={isSubmitting}
+                  icon={Send}
+                  iconPosition="right"
+                  strength={0.14}
+                  wrapperClassName="w-full block pt-1"
+                  className="w-full justify-center rounded-xl font-mono"
+                >
+                  {isSubmitting ? 'Sending Message...' : 'Send Message'}
+                </MagneticButton>
               </form>
             </GlassCard>
           </motion.div>
-
         </div>
       </Container>
     </section>

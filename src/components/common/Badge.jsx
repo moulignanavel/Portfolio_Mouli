@@ -3,8 +3,6 @@ import { cn } from '../../utils/cn';
 
 /**
  * Reusable Badge component for tech tags, status badges, and system indicators.
- * Variants: 'default' | 'cyan' | 'indigo' | 'emerald' | 'amber' | 'rose' | 'outline'
- * Dot variants: true / false
  */
 export const Badge = ({
   children,
@@ -15,28 +13,31 @@ export const Badge = ({
   className = '',
   icon: Icon = null,
 }) => {
-  const baseStyles = 'inline-flex items-center font-mono tracking-wide rounded-md transition-colors';
+  const baseStyles =
+    'inline-flex items-center font-mono tracking-wide rounded-full transition-colors';
 
   const variants = {
-    default: 'bg-lab-panel text-lab-text-secondary border border-lab-border',
-    cyan: 'bg-sky-950/40 text-lab-cyan border border-sky-500/30',
-    indigo: 'bg-indigo-950/40 text-indigo-300 border border-indigo-500/30',
-    emerald: 'bg-emerald-950/40 text-emerald-300 border border-emerald-500/30',
-    amber: 'bg-amber-950/40 text-amber-300 border border-amber-500/30',
-    rose: 'bg-rose-950/40 text-rose-300 border border-rose-500/30',
+    default: 'bg-lab-panel/90 text-lab-text-secondary border border-lab-border',
+    cyan: 'bg-sky-500/10 text-sky-600 dark:text-sky-300 border border-sky-500/35',
+    indigo: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 border border-indigo-500/35',
+    purple: 'bg-purple-500/10 text-purple-600 dark:text-purple-300 border border-purple-500/35',
+    emerald: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 border border-emerald-500/35',
+    amber: 'bg-amber-500/10 text-amber-600 dark:text-amber-300 border border-amber-500/35',
+    rose: 'bg-rose-500/10 text-rose-600 dark:text-rose-300 border border-rose-500/35',
     outline: 'bg-transparent text-lab-text-secondary border border-lab-border',
   };
 
   const sizes = {
-    sm: 'text-[10px] px-2 py-0.5 gap-1',
-    md: 'text-xs px-2.5 py-1 gap-1.5',
-    lg: 'text-sm px-3 py-1.5 gap-2',
+    sm: 'text-[10px] px-2.5 py-0.5 gap-1',
+    md: 'text-xs px-3 py-1 gap-1.5',
+    lg: 'text-sm px-3.5 py-1.5 gap-2',
   };
 
   const dotColors = {
     default: 'bg-lab-text-muted',
-    cyan: 'bg-lab-cyan',
+    cyan: 'bg-sky-400',
     indigo: 'bg-indigo-400',
+    purple: 'bg-purple-400',
     emerald: 'bg-emerald-400',
     amber: 'bg-amber-400',
     rose: 'bg-rose-400',

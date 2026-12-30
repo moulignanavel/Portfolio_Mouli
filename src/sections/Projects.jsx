@@ -1,341 +1,476 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Container } from '../components/common/Container';
 import { SectionHeading } from '../components/common/SectionHeading';
-import { GlassCard } from '../components/common/GlassCard';
+import { TiltCard } from '../components/common/TiltCard';
 import { Badge } from '../components/common/Badge';
 import { Button } from '../components/common/Button';
-import { 
-  Github, 
-  ExternalLink, 
+import { TechIcon } from '../components/common/TechIcons';
+import {
+  Github,
+  ExternalLink,
   CheckCircle2,
-  Leaf, 
-  Building2, 
-  CalendarCheck, 
-  Sprout, 
+  Leaf,
+  Building2,
+  CalendarCheck,
+  Sprout,
   Globe,
-  Sparkles 
+  Maximize2,
+  X,
+  Terminal,
 } from 'lucide-react';
-import carbontrackPreview from '../assets/carbontrack-preview.png';
-import hostelPreview from '../assets/hostel-preview.jpg';
-import leavePreview from '../assets/leave-preview.png';
-import agriassistPreview from '../assets/agriassist-preview.png';
+import { FEATURED_PROJECTS, PERSONAL_INFO } from '../data/portfolioData';
+import { useGamification } from '../context/GamificationContext';
+import { soundEngine } from '../utils/soundEngine';
+import { cn } from '../utils/cn';
 
-const FEATURED_PROJECTS = [
-  {
-    id: 'carbontrack',
-    title: 'Smart Carbon Tracking System',
-    subtitle: 'Track your carbon footprint in seconds — Log daily emissions, set monthly allowances, and see real-time impact.',
-    category: 'FULL STACK SUSTAINABILITY PLATFORM',
-    badgeColor: 'emerald',
-    icon: Leaf,
-    accentClass: 'text-emerald-400',
-    techStack: ['Java', 'Spring Boot', 'React.js', 'MySQL', 'JWT', 'REST API'],
-    features: [
-      'Carbon footprint tracking and calculation across transportation, power & meals',
-      'Daily, weekly, and monthly analytics & live allowance budget tracking',
-      'Personalized eco-friendly recommendations, leaderboards & green badges'
-    ],
-    githubUrl: 'https://github.com/swathi-r29/carbontrack',
-    demoUrl: 'https://carbontrack-navy.vercel.app/',
-    landingPagePreview: {
-      url: 'https://carbontrack-navy.vercel.app/',
-      statusBadge: 'VERCEL_LIVE_DEPLOYED',
-      image: carbontrackPreview,
-      heroTitle: 'Track your carbon footprint in seconds.',
-      metrics: [
-        { label: 'CO2e LOGGED', value: '182,450 kg' },
-        { label: 'DAILY LOG', value: '3 Taps' },
-        { label: 'BUDGETS', value: 'Live Target' }
-      ]
-    }
-  },
-  {
-    id: 'hostel-mgmt',
-    title: 'Smart Hostel Management System',
-    subtitle: 'Web-Based Hostel Administration & Student Operations Portal',
-    category: 'INSTITUTIONAL ADMINISTRATION PLATFORM',
-    badgeColor: 'cyan',
-    icon: Building2,
-    accentClass: 'text-lab-cyan',
-    techStack: ['Java', 'Spring Boot', 'React.js', 'MySQL', 'REST API'],
-    features: [
-      'Student registration and profile management',
-      'Room allocation and availability tracking',
-      'Complaint and maintenance management workflow'
-    ],
-    githubUrl: 'https://github.com/moulignanavel/SmartHostelMgmtSystem',
-    demoUrl: 'http://localhost:5180/',
-    landingPagePreview: {
-      url: 'http://localhost:5180/',
-      statusBadge: 'LOCAL_DEV_SERVER',
-      image: hostelPreview,
-      heroTitle: 'Centralized Student Hostel & Room Operations Portal',
-      metrics: [
-        { label: 'ROOMS ALLOCATED', value: '450+' },
-        { label: 'COMPLAINTS RESOLVED', value: '100%' },
-        { label: 'ATTENDANCE', value: '24/7 Digital' }
-      ]
-    }
-  },
-  {
-    id: 'leave-mgmt',
-    title: 'Leave Management System',
-    subtitle: 'Simplify Leave Management for Your Organization — Employee Time-off Requests, Approvals & Tracking',
-    category: 'FULL STACK WORKFLOW PLATFORM',
-    badgeColor: 'indigo',
-    icon: CalendarCheck,
-    accentClass: 'text-indigo-400',
-    techStack: ['React.js', 'Node.js', 'Express.js', 'MongoDB'],
-    features: [
-      'User registration and authentication system',
-      'Leave request submission & tracking portal',
-      'Admin approval/rejection workflow engine'
-    ],
-    githubUrl: 'https://github.com/moulignanavel/leave-management',
-    demoUrl: 'https://leave-management-frontend-five.vercel.app/',
-    landingPagePreview: {
-      url: 'https://leave-management-frontend-five.vercel.app/',
-      statusBadge: 'VERCEL_LIVE_DEPLOYED',
-      image: leavePreview,
-      heroTitle: 'Simplify Leave Management for Your Organization',
-      metrics: [
-        { label: 'APPROVAL SPEED', value: '0.5 Sec' },
-        { label: 'AUDIT LOGS', value: '100% Secure' },
-        { label: 'BALANCES', value: 'Real-time' }
-      ]
-    }
-  },
-  {
-    id: 'agriassist-ai',
-    title: 'AgriAssist AI',
-    subtitle: 'Smart Farming Solutions Powered by Artificial Intelligence — Disease Detection, Yield Prediction & Expert Advisory',
-    category: 'AI & CLOUD AGRICULTURE PLATFORM',
-    badgeColor: 'amber',
-    icon: Sprout,
-    accentClass: 'text-amber-400',
-    techStack: ['React.js', 'Firebase', 'Gemini AI', 'JavaScript'],
-    features: [
-      'AI-powered crop health monitoring & disease detection',
-      'Advanced analytics for yield predictions & harvest optimization',
-      'Expert consultations & AI advisory for personalized farming advice'
-    ],
-    githubUrl: 'https://github.com/ranjith2807/AgriAssist',
-    demoUrl: 'https://agriassest-ai.web.app/',
-    landingPagePreview: {
-      url: 'https://agriassest-ai.web.app/',
-      statusBadge: 'FIREBASE_LIVE_DEPLOYED',
-      image: agriassistPreview,
-      heroTitle: 'Smart farming solutions powered by artificial intelligence',
-      metrics: [
-        { label: 'AI DIAGNOSTIC', value: '98.5% Acc' },
-        { label: 'CROP YIELD', value: '+35% Gain' },
-        { label: 'ANALYTICS', value: 'Real-time' }
-      ]
-    }
-  }
+const PROJECT_ICONS = {
+  carbontrack: Leaf,
+  'agriassist-ai': Sprout,
+  'hostel-mgmt': Building2,
+  'leave-mgmt': CalendarCheck,
+};
+
+const FILTERS = [
+  { id: 'all', label: 'All Projects' },
+  { id: 'java', label: 'Java + Spring' },
+  { id: 'ai', label: 'AI & Cloud' },
+  { id: 'mern', label: 'MERN Stack' },
 ];
 
-/**
- * Featured Projects Section Component.
- * Showcases the user's 4 core full-stack & AI projects with exact user-provided data:
- * 1. Smart Carbon Tracking System (Sustainability Analytics)
- * 2. Smart Hostel Management System (Institutional Administration)
- * 3. Leave Management System (MERN Stack Leave Workflow)
- * 4. AgriAssist AI (Smart Agriculture Platform)
- */
 export const Projects = React.memo(() => {
-  return (
-    <section id="projects" className="scroll-mt-24 py-6 sm:py-8 relative overflow-hidden">
-      {/* Background Decorative Accents */}
-      <div className="absolute top-1/4 right-0 w-96 h-96 bg-lab-cyan/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 left-0 w-96 h-96 bg-lab-indigo/5 rounded-full blur-3xl pointer-events-none" />
+  const [activeFilter, setActiveFilter] = useState('all');
+  const [selectedProject, setSelectedProject] = useState(null);
+  const { unlockAchievement } = useGamification();
 
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') setSelectedProject(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  useEffect(() => {
+    if (selectedProject) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [selectedProject]);
+
+  const filtered =
+    activeFilter === 'all'
+      ? FEATURED_PROJECTS
+      : FEATURED_PROJECTS.filter((p) => p.filterGroup === activeFilter);
+
+  const handleOpenDetails = (project) => {
+    soundEngine.playClick();
+    unlockAchievement('project_scout');
+    setSelectedProject(project);
+  };
+
+  const handleLiveDemo = (project) => {
+    unlockAchievement('project_scout');
+    window.open(project.demoUrl, '_blank', 'noopener,noreferrer');
+  };
+
+  return (
+    <section id="projects" className="scroll-mt-24 py-10 sm:py-14 relative overflow-hidden">
       <Container>
-        {/* Section Heading */}
         <SectionHeading
           tag="// 03. FEATURED_PROJECTS"
           title="Featured Projects"
           subtitle="Full-Stack Web Applications & AI-Powered Platforms"
-          description="A selection of my primary engineering projects focusing on sustainability analytics, institutional management, AI assistance, and full-stack workflows."
+          description="Explore CarbonTrack, AgriAssist AI, and my other full-stack engineering builds. Hover cards for 3D depth or inspect any build in detail."
+          action={
+            <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-2xl bg-lab-panel/80 border border-lab-border backdrop-blur-xl">
+              {FILTERS.map((f) => {
+                const isActive = activeFilter === f.id;
+                return (
+                  <button
+                    key={f.id}
+                    type="button"
+                    onClick={() => {
+                      soundEngine.playClick();
+                      setActiveFilter(f.id);
+                    }}
+                    className={cn(
+                      'relative px-3 py-1.5 rounded-xl font-mono text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap',
+                      isActive
+                        ? 'text-sky-700 dark:text-sky-200'
+                        : 'text-lab-text-secondary hover:text-lab-text-primary'
+                    )}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="projectFilterPill"
+                        className="absolute inset-0 rounded-xl bg-gradient-to-r from-sky-500/25 via-indigo-500/25 to-purple-500/25 border border-sky-400/45"
+                        transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                      />
+                    )}
+                    <span className="relative z-10">{f.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          }
         />
 
-        {/* Featured Projects Cards Grid (2x2 Grid Matching Identity Card Size) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-          {FEATURED_PROJECTS.map((project, index) => {
-            const Icon = project.icon;
+        {/* 3D Tilt Project Grid */}
+        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+          <AnimatePresence mode="popLayout">
+            {filtered.map((project, index) => {
+              const Icon = PROJECT_ICONS[project.id] || Globe;
 
-            return (
-              <motion.div
-                key={project.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.38, delay: index * 0.08, ease: [0.21, 0.47, 0.32, 0.98] }}
-                className="h-full"
-              >
-                <GlassCard 
-                  glow={project.badgeColor} 
-                  padding="md"
-                  className="h-full flex flex-col justify-between shadow-lab-card relative overflow-hidden border-lab-border hover:border-lab-border-highlight"
+              return (
+                <motion.div
+                  key={project.id}
+                  layout
+                  initial={{ opacity: 0, y: 22, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.94 }}
+                  transition={{
+                    duration: 0.4,
+                    delay: index * 0.06,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="h-full"
                 >
-                  <div>
-                    {/* Card Header Bar (Matching Identity Card in About.jsx) */}
-                    <div className="flex items-center justify-between pb-3 mb-3 border-b border-lab-border font-mono text-xs">
-                      <div className="flex items-center gap-2 text-lab-cyan min-w-0">
-                        <Icon className={`w-4 h-4 shrink-0 ${project.accentClass}`} />
-                        <span className="font-semibold uppercase tracking-wider text-[10px] sm:text-[11px] truncate">
-                          {project.category}
-                        </span>
-                      </div>
-                      <Badge variant={project.badgeColor} size="sm" dot className="shrink-0">
-                        FEATURED
-                      </Badge>
-                    </div>
-
-                    {/* Project Title & Subtitle */}
-                    <h3 className="font-mono text-base sm:text-lg font-bold text-lab-text-primary mb-0.5 leading-snug">
-                      {project.title}
-                    </h3>
-                    <p className="text-xs font-mono text-lab-cyan mb-3 font-medium">
-                      {project.subtitle}
-                    </p>
-
-                    {/* Web Landing Page Showcase Frame */}
-                    <div className="p-2.5 rounded-lab bg-lab-subtle border border-lab-border/80 mb-3.5 shadow-inner relative overflow-hidden">
-                      {/* Browser Bar */}
-                      <div className="flex items-center justify-between pb-2 mb-2 border-b border-lab-border/60 font-mono text-[10px]">
-                        <div className="flex items-center gap-1 shrink-0">
-                          <div className="w-2 h-2 rounded-full bg-rose-500/80" />
-                          <div className="w-2 h-2 rounded-full bg-amber-500/80" />
-                          <div className="w-2 h-2 rounded-full bg-emerald-500/80" />
-                        </div>
-                        <div className="flex items-center gap-1.5 px-2 py-0.5 rounded bg-lab-panel border border-lab-border/70 text-lab-cyan min-w-0 mx-1">
-                          <Globe className="w-3 h-3 shrink-0 text-lab-cyan" />
-                          <span className="truncate text-[10px] font-mono text-lab-cyan">{project.landingPagePreview.url}</span>
-                        </div>
-                        <span className="text-[9px] text-lab-text-muted hidden sm:inline-block font-mono">200_OK</span>
-                      </div>
-
-                      {/* Web App Landing Content (Real Screenshot or Metric UI) */}
-                      {project.landingPagePreview.image ? (
-                        <div className="relative w-full aspect-[16/9] overflow-hidden rounded bg-lab-panel border border-lab-border/40 group/img">
-                          <img 
-                            src={project.landingPagePreview.image} 
-                            alt={`${project.title} Landing Page Preview`} 
-                            className="w-full h-full object-cover object-top group-hover/img:scale-[1.02] transition-transform duration-500"
-                          />
-                          <div className="absolute inset-0 ring-1 ring-inset ring-white/10 rounded pointer-events-none" />
-                        </div>
-                      ) : (
-                        <div className="w-full aspect-[16/9] p-2.5 rounded bg-gradient-to-b from-[#0D111A] to-[#08090D] border border-lab-border/40 relative flex flex-col justify-between">
-                          <div className="text-center mb-1">
-                            <span className="text-[9px] font-mono text-lab-cyan font-bold tracking-widest uppercase block mb-0.5">
-                              WEBSITE LANDING PAGE
-                            </span>
-                            <h4 className="text-xs sm:text-sm font-bold font-mono text-lab-text-primary leading-tight">
-                              {project.landingPagePreview.heroTitle}
-                            </h4>
+                  <TiltCard glow={project.badgeColor} padding="md" maxTilt={6} className="h-full">
+                    <div>
+                      {/* Header Strip */}
+                      <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-lab-border font-mono text-xs">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <div
+                            className="w-7 h-7 rounded-lg flex items-center justify-center border shrink-0"
+                            style={{
+                              backgroundColor: `${project.hex}18`,
+                              borderColor: `${project.hex}45`,
+                            }}
+                          >
+                            <Icon className={cn('w-4 h-4', project.accentClass)} />
                           </div>
-
-                          {/* 3 Key Metric KPI Pills */}
-                          <div className="grid grid-cols-3 gap-1.5 text-center my-auto">
-                            {project.landingPagePreview.metrics.map((metric, mIdx) => (
-                              <div key={mIdx} className="p-1.5 rounded bg-lab-panel/90 border border-lab-border/60">
-                                <span className="text-[8px] sm:text-[9px] font-mono text-lab-text-muted block uppercase truncate">
-                                  {metric.label}
-                                </span>
-                                <span className={`text-[11px] sm:text-xs font-mono font-extrabold ${project.accentClass} block truncate mt-0.5`}>
-                                  {metric.value}
-                                </span>
-                              </div>
-                            ))}
-                          </div>
-
-                          {/* Landing Page Footer Indicator */}
-                          <div className="pt-1.5 border-t border-lab-border/50 flex items-center justify-between text-[10px] font-mono text-lab-text-muted">
-                            <span className="flex items-center gap-1">
-                              <Sparkles className={`w-3 h-3 ${project.accentClass}`} />
-                              <span>Full-Stack Platform</span>
-                            </span>
-                            <span className="text-lab-cyan font-semibold">LIVE_ONLINE</span>
-                          </div>
+                          <span className="font-semibold uppercase tracking-wider text-[10px] text-lab-cyan truncate">
+                            {project.category}
+                          </span>
                         </div>
-                      )}
-                    </div>
-
-                    {/* Key System Features (Restored Clean List) */}
-                    <div className="space-y-1.5 mb-3.5">
-                      <span className="text-[10px] font-mono text-lab-text-muted block uppercase tracking-wider">
-                        // KEY_SYSTEM_FEATURES:
-                      </span>
-                      {project.features.map((feature, featureIdx) => (
-                        <div key={featureIdx} className="flex items-start gap-2 text-xs text-lab-text-primary">
-                          <CheckCircle2 className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${project.accentClass}`} />
-                          <span className="leading-snug">{feature}</span>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* Tech Stack Badges */}
-                    <div className="flex flex-wrap gap-1.5 mb-3">
-                      {project.techStack.map((tech, techIdx) => (
-                        <Badge key={techIdx} variant="outline" size="sm" className="text-[10px] py-0 px-2">
-                          {tech}
+                        <Badge variant={project.badgeColor} size="sm" dot className="shrink-0">
+                          {project.isLocalDemo ? 'LOCAL' : 'LIVE'}
                         </Badge>
-                      ))}
+                      </div>
+
+                      {/* Title & Subtitle */}
+                      <h3 className="font-display text-lg sm:text-xl font-bold text-lab-text-primary mb-1 leading-snug group-hover:text-lab-cyan transition-colors">
+                        {project.title}
+                      </h3>
+                      <p className="text-xs text-lab-text-secondary mb-3.5 leading-relaxed line-clamp-2">
+                        {project.subtitle}
+                      </p>
+
+                      {/* Browser Showcase Frame with Hover Details Overlay */}
+                      <div
+                        onClick={() => handleOpenDetails(project)}
+                        role="button"
+                        tabIndex={0}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            handleOpenDetails(project);
+                          }
+                        }}
+                        aria-label={`Inspect ${project.title} details`}
+                        className="group/preview p-2 rounded-xl bg-lab-subtle/90 border border-lab-border/80 mb-4 shadow-inner relative overflow-hidden cursor-pointer"
+                      >
+                        {/* Browser Chrome */}
+                        <div className="flex items-center justify-between pb-1.5 mb-1.5 border-b border-lab-border/60 font-mono text-[10px]">
+                          <div className="flex items-center gap-1 shrink-0">
+                            <span className="w-2 h-2 rounded-full bg-rose-500/80" />
+                            <span className="w-2 h-2 rounded-full bg-amber-500/80" />
+                            <span className="w-2 h-2 rounded-full bg-emerald-500/80" />
+                          </div>
+                          <div className="flex items-center gap-1.5 px-2 py-0.5 rounded bg-lab-panel border border-lab-border/70 text-lab-cyan min-w-0 mx-2">
+                            <Globe className="w-2.5 h-2.5 shrink-0" />
+                            <span className="truncate text-[9px]">{project.landingPagePreview.url}</span>
+                          </div>
+                          <span className="text-[9px] text-lab-text-muted hidden sm:inline">
+                            {project.isLocalDemo ? 'LOCAL' : '200_OK'}
+                          </span>
+                        </div>
+
+                        {/* Screenshot + Hover Reveal Overlay */}
+                        <div className="relative w-full aspect-[16/9] overflow-hidden rounded-lg bg-lab-panel border border-lab-border/40">
+                          <img
+                            src={project.landingPagePreview.image}
+                            alt={`${project.title} preview screenshot`}
+                            loading="lazy"
+                            className="w-full h-full object-cover object-top transition-transform duration-500 group-hover/preview:scale-105"
+                          />
+
+                          {/* Hover-triggered project metrics & inspect cue */}
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#050814]/92 via-[#050814]/55 to-transparent opacity-0 group-hover/preview:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3">
+                            <div className="grid grid-cols-3 gap-1.5 mb-2">
+                              {project.landingPagePreview.metrics.map((m) => (
+                                <div
+                                  key={m.label}
+                                  className="px-1.5 py-1 rounded-md bg-white/10 backdrop-blur-md border border-white/15 text-center"
+                                >
+                                  <span className="block text-[8px] font-mono text-slate-300 truncate">
+                                    {m.label}
+                                  </span>
+                                  <span className={cn('block text-[10px] font-mono font-bold truncate', project.accentClass)}>
+                                    {m.value}
+                                  </span>
+                                </div>
+                              ))}
+                            </div>
+                            <div className="flex items-center justify-center gap-1.5 text-[10px] font-mono font-semibold text-white">
+                              <Maximize2 className="w-3 h-3 text-sky-300" />
+                              <span>Click to inspect full build dossier</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Key System Features */}
+                      <div className="space-y-1.5 mb-4">
+                        <span className="text-[10px] font-mono text-lab-text-muted block uppercase tracking-wider">
+                          // KEY_FEATURES
+                        </span>
+                        {project.features.map((feature, featureIdx) => (
+                          <div
+                            key={featureIdx}
+                            className="flex items-start gap-2 text-xs text-lab-text-primary"
+                          >
+                            <CheckCircle2
+                              className={cn('w-3.5 h-3.5 shrink-0 mt-0.5', project.accentClass)}
+                            />
+                            <span className="leading-snug">{feature}</span>
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* Animated Tech Icon Badges */}
+                      <div className="flex flex-wrap gap-1.5 mb-4">
+                        {project.techStack.map((tech, techIdx) => {
+                          const iconKey = project.techIconKeys?.[techIdx];
+                          return (
+                            <motion.span
+                              key={tech}
+                              whileHover={{ y: -2, scale: 1.05 }}
+                              className="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-lab-bg/70 border border-lab-border hover:border-sky-400/45 font-mono text-[10px] text-lab-text-secondary hover:text-lab-text-primary transition-colors"
+                            >
+                              {iconKey && <TechIcon name={iconKey} className="w-3.5 h-3.5 shrink-0" />}
+                              <span>{tech}</span>
+                            </motion.span>
+                          );
+                        })}
+                      </div>
                     </div>
-                  </div>
 
-                  {/* Footer Action Buttons (Matching Identity Card Bottom) */}
-                  <div className="pt-3 border-t border-lab-border flex items-center justify-between gap-2">
-                    <Button
-                      variant="primary"
-                      size="sm"
-                      icon={ExternalLink}
-                      iconPosition="right"
-                      onClick={() => window.open(project.demoUrl, '_blank')}
-                      className="text-xs py-1 px-3 flex-1 justify-center"
-                    >
-                      Live Demo
-                    </Button>
+                    {/* Action Buttons */}
+                    <div className="pt-3 border-t border-lab-border flex items-center gap-2">
+                      <Button
+                        variant="primary"
+                        size="sm"
+                        icon={ExternalLink}
+                        iconPosition="right"
+                        onClick={() => handleLiveDemo(project)}
+                        className="text-xs flex-1 justify-center rounded-xl"
+                      >
+                        {project.isLocalDemo ? 'Local Preview' : 'Live Preview'}
+                      </Button>
 
-                    <Button
-                      variant="secondary"
-                      size="sm"
-                      icon={Github}
-                      iconPosition="left"
-                      onClick={() => window.open(project.githubUrl, '_blank')}
-                      className="text-xs py-1 px-3 flex-1 justify-center"
-                    >
-                      Source Code
-                    </Button>
-                  </div>
-                </GlassCard>
-              </motion.div>
-            );
-          })}
-        </div>
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        icon={Github}
+                        iconPosition="left"
+                        onClick={() =>
+                          window.open(project.githubUrl, '_blank', 'noopener,noreferrer')
+                        }
+                        className="text-xs flex-1 justify-center rounded-xl"
+                      >
+                        GitHub
+                      </Button>
+
+                      <button
+                        type="button"
+                        onClick={() => handleOpenDetails(project)}
+                        aria-label={`Open details modal for ${project.title}`}
+                        title="Inspect Details"
+                        className="w-9 h-8 rounded-xl bg-lab-bg/70 border border-lab-border hover:border-sky-400/50 text-lab-text-secondary hover:text-lab-cyan flex items-center justify-center transition-colors shrink-0 cursor-pointer"
+                      >
+                        <Maximize2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </TiltCard>
+                </motion.div>
+              );
+            })}
+          </AnimatePresence>
+        </motion.div>
 
         {/* View All Projects CTA */}
-        <div className="flex flex-col items-center justify-center text-center p-5 sm:p-8 rounded-lab bg-lab-panel/40 border border-lab-border">
-          <h4 className="font-mono text-base font-bold text-lab-text-primary mb-2">
-            Interested in exploring more repositories?
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="flex flex-col items-center justify-center text-center p-6 sm:p-8 rounded-3xl glass-panel-premium border border-lab-border"
+        >
+          <span className="font-mono text-[10px] tracking-[0.2em] text-purple-400 uppercase mb-2 flex items-center gap-1.5">
+            <Terminal className="w-3.5 h-3.5" /> // MORE_REPOSITORIES
+          </span>
+          <h4 className="font-display text-lg font-bold text-lab-text-primary mb-2">
+            Interested in exploring more code?
           </h4>
-          <p className="text-xs sm:text-sm text-lab-text-secondary mb-4 max-w-lg">
-            Check out my GitHub profile for additional open-source experiments, algorithms, and full-stack modules.
+          <p className="text-xs sm:text-sm text-lab-text-secondary mb-5 max-w-lg">
+            Visit my GitHub profile for additional full-stack modules, algorithms, and experimental builds.
           </p>
           <Button
             variant="outline"
             size="md"
             icon={Github}
-            onClick={() => window.open('https://github.com', '_blank')}
+            onClick={() =>
+              window.open(PERSONAL_INFO.githubUrl, '_blank', 'noopener,noreferrer')
+            }
+            className="rounded-xl font-mono"
           >
             View All Projects on GitHub
           </Button>
-        </div>
-
+        </motion.div>
       </Container>
+
+      {/* Interactive Project Dossier Modal */}
+      <AnimatePresence>
+        {selectedProject && (
+          <div className="fixed inset-0 z-[120] flex items-center justify-center p-4 sm:p-6">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setSelectedProject(null)}
+              className="absolute inset-0 bg-black/70 backdrop-blur-md"
+            />
+            <motion.div
+              initial={{ opacity: 0, scale: 0.92, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.94, y: 12 }}
+              transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+              role="dialog"
+              aria-modal="true"
+              aria-label={selectedProject.title}
+              className="relative z-10 w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl glass-panel-premium border border-sky-400/35 shadow-[0_0_60px_-10px_rgba(56,189,248,0.4)] p-5 sm:p-7"
+            >
+              <div className="flex items-start justify-between gap-4 mb-4">
+                <div>
+                  <Badge variant={selectedProject.badgeColor} size="sm" dot className="mb-2">
+                    {selectedProject.landingPagePreview.statusBadge}
+                  </Badge>
+                  <h3 className="font-display text-xl sm:text-2xl font-bold text-lab-text-primary">
+                    {selectedProject.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-lab-text-secondary mt-1">
+                    {selectedProject.subtitle}
+                  </p>
+                </div>
+                <button
+                  onClick={() => setSelectedProject(null)}
+                  aria-label="Close modal"
+                  className="w-9 h-9 rounded-xl bg-lab-panel border border-lab-border hover:border-sky-400/50 text-lab-text-secondary hover:text-lab-cyan flex items-center justify-center shrink-0 cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="rounded-2xl overflow-hidden border border-lab-border mb-5 bg-lab-subtle">
+                <img
+                  src={selectedProject.landingPagePreview.image}
+                  alt={selectedProject.title}
+                  className="w-full max-h-72 object-cover object-top"
+                />
+              </div>
+
+              <div className="grid grid-cols-3 gap-3 mb-5">
+                {selectedProject.landingPagePreview.metrics.map((m) => (
+                  <div
+                    key={m.label}
+                    className="p-3 rounded-xl bg-lab-panel/80 border border-lab-border text-center"
+                  >
+                    <span className="block text-[10px] font-mono text-lab-text-muted uppercase">
+                      {m.label}
+                    </span>
+                    <span className={cn('block text-sm sm:text-base font-mono font-bold mt-0.5', selectedProject.accentClass)}>
+                      {m.value}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mb-5">
+                <h4 className="font-mono text-xs text-lab-cyan uppercase tracking-wider mb-2.5">
+                  // SYSTEM_CAPABILITIES
+                </h4>
+                <div className="space-y-2">
+                  {selectedProject.features.map((f, i) => (
+                    <div key={i} className="flex items-start gap-2.5 text-sm text-lab-text-primary">
+                      <CheckCircle2 className={cn('w-4 h-4 shrink-0 mt-0.5', selectedProject.accentClass)} />
+                      <span>{f}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex flex-wrap gap-2 mb-6">
+                {selectedProject.techStack.map((tech, idx) => (
+                  <span
+                    key={tech}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-lab-panel border border-lab-border font-mono text-xs text-lab-text-primary"
+                  >
+                    {selectedProject.techIconKeys?.[idx] && (
+                      <TechIcon name={selectedProject.techIconKeys[idx]} className="w-4 h-4" />
+                    )}
+                    {tech}
+                  </span>
+                ))}
+              </div>
+
+              {selectedProject.isLocalDemo && (
+                <p className="mb-4 px-3 py-2 rounded-xl bg-amber-500/10 border border-amber-400/30 text-xs font-mono text-amber-300">
+                  Note: This project preview runs on a local development server (localhost:5180). View the source code on GitHub for setup instructions.
+                </p>
+              )}
+
+              <div className="flex flex-col sm:flex-row gap-3">
+                <Button
+                  variant="primary"
+                  size="md"
+                  icon={ExternalLink}
+                  iconPosition="right"
+                  onClick={() => handleLiveDemo(selectedProject)}
+                  className="flex-1 rounded-xl"
+                >
+                  {selectedProject.isLocalDemo ? 'Open Local Preview' : 'Open Live Preview'}
+                </Button>
+                <Button
+                  variant="secondary"
+                  size="md"
+                  icon={Github}
+                  onClick={() =>
+                    window.open(selectedProject.githubUrl, '_blank', 'noopener,noreferrer')
+                  }
+                  className="flex-1 rounded-xl"
+                >
+                  View GitHub Repository
+                </Button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </section>
   );
 });
