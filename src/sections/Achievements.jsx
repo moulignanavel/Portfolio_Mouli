@@ -11,7 +11,6 @@ import {
   Target,
   Compass,
   CheckCircle2,
-  Sparkles,
 } from 'lucide-react';
 import { ACHIEVEMENTS } from '../data/portfolioData';
 import { cn } from '../utils/cn';
@@ -24,24 +23,26 @@ const ICONS = {
   Compass,
 };
 
-const RARITY_STYLES = {
-  LEGENDARY: 'text-amber-600 dark:text-amber-300 border-amber-400/45 bg-amber-500/15',
-  EPIC: 'text-purple-600 dark:text-purple-300 border-purple-400/45 bg-purple-500/15',
-  RARE: 'text-sky-600 dark:text-sky-300 border-sky-400/45 bg-sky-500/15',
+const CATEGORY_STYLES = {
+  AWARD: 'text-amber-600 dark:text-amber-300 border-amber-400/40 bg-amber-500/10',
+  LEADERSHIP: 'text-sky-600 dark:text-sky-300 border-sky-400/40 bg-sky-500/10',
+  COMMUNITY: 'text-emerald-600 dark:text-emerald-300 border-emerald-400/40 bg-emerald-500/10',
+  ORGANIZER: 'text-purple-600 dark:text-purple-300 border-purple-400/40 bg-purple-500/10',
 };
 
 /**
- * Unlockable trophy-style Achievements & Leadership section.
+ * Achievements & Leadership section — clean, recruiter-credible presentation
+ * highlighting hackathon awards, GDG core leadership, and community roles.
  */
 export const Achievements = () => {
   return (
     <section id="achievements" className="scroll-mt-24 py-10 sm:py-14 relative overflow-hidden">
       <Container>
         <SectionHeading
-          tag="// 05. TROPHY_VAULT"
+          tag="// 05. ACHIEVEMENTS_&_LEADERSHIP"
           title="Achievements & Leadership"
           subtitle="Hackathon Awards, Student Leadership & Community Impact"
-          description="Competitive honors and student leadership milestones unlocked across hackathons, campus communities, and technical initiatives."
+          description="Competitive honors and student leadership milestones across hackathons, campus tech communities, and event operations."
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
@@ -51,46 +52,36 @@ export const Achievements = () => {
             return (
               <motion.div
                 key={item.id}
-                initial={{ opacity: 0, y: 20, scale: 0.96 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true, margin: '-40px' }}
+                initial={{ opacity: 0.92, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 'some' }}
                 transition={{
-                  duration: 0.4,
-                  delay: index * 0.06,
+                  duration: 0.35,
+                  delay: index * 0.05,
                   ease: [0.22, 1, 0.36, 1],
                 }}
               >
-                <TiltCard glow={item.badgeColor} maxTilt={7} className="h-full">
+                <TiltCard glow={item.badgeColor} maxTilt={5} className="h-full">
                   <div>
-                    {/* Badge Medal Header */}
                     <div className="flex items-start justify-between gap-2 mb-4">
-                      <div className="relative">
-                        <div
-                          className="w-12 h-12 rounded-2xl border flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6"
-                          style={{
-                            backgroundColor: `${item.hex}18`,
-                            borderColor: `${item.hex}55`,
-                            boxShadow: `0 0 22px -6px ${item.hex}90`,
-                          }}
-                        >
-                          <Icon className={cn('w-6 h-6', item.accentClass)} />
-                        </div>
-                        <span
-                          className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-lab-panel flex items-center justify-center"
-                          title="Unlocked"
-                        >
-                          <Sparkles className="w-2 h-2 text-slate-950" />
-                        </span>
+                      <div
+                        className="w-11 h-11 rounded-2xl border flex items-center justify-center transition-transform duration-300 group-hover:scale-105"
+                        style={{
+                          backgroundColor: `${item.hex}18`,
+                          borderColor: `${item.hex}45`,
+                        }}
+                      >
+                        <Icon className={cn('w-5 h-5', item.accentClass)} />
                       </div>
 
                       <div className="flex flex-col items-end gap-1.5">
                         <span
                           className={cn(
                             'font-mono text-[9px] font-bold px-2 py-0.5 rounded-full border tracking-widest',
-                            RARITY_STYLES[item.rarity] || RARITY_STYLES.RARE
+                            CATEGORY_STYLES[item.categoryTag] || CATEGORY_STYLES.AWARD
                           )}
                         >
-                          {item.rarity}
+                          {item.categoryTag}
                         </span>
                         <Badge variant={item.badgeColor} size="sm">
                           {item.badgeText}
@@ -108,11 +99,11 @@ export const Achievements = () => {
                   </div>
 
                   <div className="mt-6 pt-3 border-t border-lab-border/60 flex items-center justify-between text-[11px] font-mono">
-                    <span className="text-emerald-400 flex items-center gap-1.5 font-semibold">
+                    <span className="text-emerald-500 dark:text-emerald-400 flex items-center gap-1.5 font-semibold">
                       <CheckCircle2 className="w-3.5 h-3.5" />
-                      UNLOCKED
+                      VERIFIED
                     </span>
-                    <span className="text-lab-text-muted">{item.xpValue}</span>
+                    <span className="text-lab-text-muted">{item.categoryTag}</span>
                   </div>
                 </TiltCard>
               </motion.div>

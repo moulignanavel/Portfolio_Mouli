@@ -130,8 +130,8 @@ export const Projects = React.memo(() => {
                 <motion.div
                   key={project.id}
                   layout
-                  initial={{ opacity: 0, y: 22, scale: 0.96 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  initial={{ opacity: 0.92, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.94 }}
                   transition={{
                     duration: 0.4,
@@ -235,6 +235,36 @@ export const Projects = React.memo(() => {
                         </div>
                       </div>
 
+                      {/* Architecture, Contribution & Outcome (Recruiter-Readable Without Hover) */}
+                      <div className="mb-3.5 p-3 rounded-xl bg-lab-bg/60 border border-lab-border/80 space-y-2 text-[11px]">
+                        <div>
+                          <span className="font-mono text-[9px] uppercase tracking-wider text-lab-cyan font-bold block">
+                            Architecture
+                          </span>
+                          <span className="font-mono text-lab-text-primary leading-snug">
+                            {project.architecture}
+                          </span>
+                        </div>
+                        <div className="grid grid-cols-1 gap-1.5 pt-1.5 border-t border-lab-border/60">
+                          <div>
+                            <span className="font-mono text-[9px] uppercase tracking-wider text-indigo-400 font-bold mr-1.5">
+                              Contribution:
+                            </span>
+                            <span className="text-lab-text-secondary leading-snug">
+                              {project.contribution}
+                            </span>
+                          </div>
+                          <div>
+                            <span className="font-mono text-[9px] uppercase tracking-wider text-emerald-400 font-bold mr-1.5">
+                              Outcome:
+                            </span>
+                            <span className="text-lab-text-secondary leading-snug">
+                              {project.outcome}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+
                       {/* Key System Features */}
                       <div className="space-y-1.5 mb-4">
                         <span className="text-[10px] font-mono text-lab-text-muted block uppercase tracking-wider">
@@ -316,9 +346,9 @@ export const Projects = React.memo(() => {
 
         {/* View All Projects CTA */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0.92, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 'some' }}
           className="flex flex-col items-center justify-center text-center p-6 sm:p-8 rounded-3xl glass-panel-premium border border-lab-border"
         >
           <span className="font-mono text-[10px] tracking-[0.2em] text-purple-400 uppercase mb-2 flex items-center gap-1.5">
@@ -408,6 +438,27 @@ export const Projects = React.memo(() => {
                     </span>
                   </div>
                 ))}
+              </div>
+
+              <div className="mb-5 p-4 rounded-2xl bg-lab-panel/75 border border-lab-border space-y-2.5 text-xs sm:text-sm">
+                <div>
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-lab-cyan font-bold block mb-0.5">
+                    // SYSTEM_ARCHITECTURE
+                  </span>
+                  <span className="font-mono text-lab-text-primary">{selectedProject.architecture}</span>
+                </div>
+                <div className="pt-2 border-t border-lab-border/60">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-indigo-400 font-bold block mb-0.5">
+                    // MY_TECHNICAL_CONTRIBUTION
+                  </span>
+                  <span className="text-lab-text-secondary">{selectedProject.contribution}</span>
+                </div>
+                <div className="pt-2 border-t border-lab-border/60">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-400 font-bold block mb-0.5">
+                    // OUTCOME
+                  </span>
+                  <span className="text-lab-text-secondary">{selectedProject.outcome}</span>
+                </div>
               </div>
 
               <div className="mb-5">

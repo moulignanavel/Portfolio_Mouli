@@ -70,9 +70,9 @@ export const About = React.memo(() => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start mb-8">
           {/* Left Column: Story & Specs */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0.92, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
+            viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-7 flex flex-col gap-5"
           >
@@ -116,9 +116,9 @@ export const About = React.memo(() => {
               {QUICK_STATS.map((stat, idx) => (
                 <motion.div
                   key={stat.label}
-                  initial={{ opacity: 0, y: 16 }}
+                  initial={{ opacity: 0.92, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-40px' }}
+                  viewport={{ once: true, amount: 'some' }}
                   transition={{ duration: 0.35, delay: idx * 0.07 }}
                 >
                   <TiltCard glow="cyan" padding="sm" maxTilt={5} className="h-full">
@@ -136,9 +136,9 @@ export const About = React.memo(() => {
 
           {/* Right Column: Holographic Developer Identity Card */}
           <motion.div
-            initial={{ opacity: 0, y: 18, scale: 0.97 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true, margin: '-40px' }}
+            initial={{ opacity: 0.92, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.45, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5"
           >
@@ -214,9 +214,9 @@ export const About = React.memo(() => {
             return (
               <motion.div
                 key={card.id}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0.92, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
+                viewport={{ once: true, amount: 'some' }}
                 transition={{ duration: 0.4, delay: index * 0.08 }}
               >
                 <TiltCard glow={card.color} maxTilt={6} className="h-full">

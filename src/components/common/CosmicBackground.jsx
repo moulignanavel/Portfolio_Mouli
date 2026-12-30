@@ -22,18 +22,18 @@ export const CosmicBackground = React.memo(() => {
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
     const pointer = { x: width * 0.5, y: height * 0.35, targetX: width * 0.5, targetY: height * 0.35 };
 
-    const particleCount = width < 640 ? 28 : width < 1024 ? 46 : 68;
+    const particleCount = width < 640 ? 20 : width < 1024 ? 32 : 46;
     const particles = Array.from({ length: particleCount }, (_, i) => {
       const palette = ['#38BDF8', '#818CF8', '#A855F7', '#22D3EE', '#34D399'];
       return {
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.22,
-        vy: (Math.random() - 0.5) * 0.22,
-        radius: 0.9 + Math.random() * 1.9,
+        vx: (Math.random() - 0.5) * 0.16,
+        vy: (Math.random() - 0.5) * 0.16,
+        radius: 0.8 + Math.random() * 1.5,
         color: palette[i % palette.length],
-        alpha: 0.2 + Math.random() * 0.45,
-        depth: 0.25 + Math.random() * 0.85,
+        alpha: 0.14 + Math.random() * 0.28,
+        depth: 0.2 + Math.random() * 0.65,
         phase: Math.random() * Math.PI * 2,
       };
     });
@@ -87,7 +87,7 @@ export const CosmicBackground = React.memo(() => {
           const dy = a._ry - b._ry;
           const distSq = dx * dx + dy * dy;
           if (distSq < maxDistSq) {
-            const alpha = (1 - Math.sqrt(distSq) / maxDist) * (isLight ? 0.1 : 0.14);
+            const alpha = (1 - Math.sqrt(distSq) / maxDist) * (isLight ? 0.06 : 0.085);
             ctx.strokeStyle = isLight
               ? `rgba(2, 132, 199, ${alpha})`
               : `rgba(129, 140, 248, ${alpha})`;

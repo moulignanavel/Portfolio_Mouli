@@ -79,9 +79,9 @@ export const Education = React.memo(() => {
             return (
               <motion.div
                 key={item.id}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0.92, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
+                viewport={{ once: true, amount: 'some' }}
                 transition={{
                   duration: 0.4,
                   delay: index * 0.08,

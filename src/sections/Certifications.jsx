@@ -54,9 +54,9 @@ export const Certifications = React.memo(() => {
             return (
               <motion.div
                 key={cert.id}
-                initial={{ opacity: 0, y: 18, scale: 0.97 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true, margin: '-40px' }}
+                initial={{ opacity: 0.92, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 'some' }}
                 transition={{
                   duration: 0.38,
                   delay: index * 0.06,

@@ -10,6 +10,7 @@ import {
   Mail,
   ArrowUp,
   Sparkles,
+  Download,
 } from 'lucide-react';
 import { PERSONAL_INFO } from '../../data/portfolioData';
 
@@ -116,6 +117,12 @@ export const Footer = () => {
                   icon={Mail}
                   label="Send Direct Email"
                   href={`mailto:${PERSONAL_INFO.email}`}
+                />
+                <IconButton
+                  icon={Download}
+                  label="Download Resume (PDF)"
+                  href={PERSONAL_INFO.resumeUrl}
+                  target="_blank"
                 />
               </div>
             </div>

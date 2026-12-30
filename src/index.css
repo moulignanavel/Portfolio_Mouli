@@ -59,18 +59,20 @@
     overflow-x: hidden;
   }
 
-  /* Custom cursor pointer suppression on desktop fine-pointer devices */
+  /* Custom cursor pointer suppression on desktop fine-pointer devices (keeps native I-beam on text inputs) */
   @media (pointer: fine) {
     html.custom-cursor-active,
     html.custom-cursor-active body,
     html.custom-cursor-active a,
     html.custom-cursor-active button,
-    html.custom-cursor-active input,
-    html.custom-cursor-active textarea,
-    html.custom-cursor-active select,
     html.custom-cursor-active [role='button'],
     html.custom-cursor-active .cursor-pointer {
       cursor: none !important;
+    }
+    html.custom-cursor-active input,
+    html.custom-cursor-active textarea,
+    html.custom-cursor-active select {
+      cursor: text !important;
     }
   }
 
@@ -180,17 +182,17 @@
     animation: pulseGlow 3.2s ease-in-out infinite;
   }
 
-  /* Animated background cosmic aurora orbs */
+  /* Subtle ambient cosmic aurora orbs (restrained for executive readability) */
   .cosmic-orb {
     position: absolute;
     border-radius: 9999px;
-    filter: blur(95px);
-    opacity: 0.34;
+    filter: blur(110px);
+    opacity: 0.2;
     will-change: transform;
   }
 
   html.light .cosmic-orb {
-    opacity: 0.2;
+    opacity: 0.12;
   }
 
   .cosmic-orb-1 {
@@ -301,5 +303,36 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Clean print / Save-as-PDF styles for recruiters */
+@media print {
+  header,
+  footer button,
+  canvas,
+  .cosmic-orb,
+  [role='status'],
+  aside {
+    display: none !important;
+  }
+
+  body,
+  html {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .glass-panel-premium,
+  .glass-panel {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .animate-gradient-text {
+    -webkit-text-fill-color: #0f172a !important;
+    background: none !important;
   }
 }

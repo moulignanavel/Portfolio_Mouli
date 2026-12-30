@@ -283,6 +283,7 @@ export const Navbar = () => {
             icon={Download}
             iconPosition="left"
             onClick={handleResumeClick}
+            aria-label="Download Mowleeswaran G Resume (PDF)"
             className="font-mono text-xs rounded-xl"
           >
             Resume

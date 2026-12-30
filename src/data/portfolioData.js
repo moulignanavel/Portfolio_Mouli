@@ -222,6 +222,11 @@ export const FEATURED_PROJECTS = [
         { label: 'BUDGETS', value: 'Live Target' },
       ],
     },
+    architecture: 'React.js SPA -> Spring Boot REST API (JWT) -> MySQL',
+    contribution:
+      'Built carbon footprint calculation logic, JWT-secured REST endpoints, monthly budget tracking, and leaderboard modules.',
+    outcome:
+      'Deployed live on Vercel for real-time daily emissions tracking across transportation, power, and meals.',
   },
   {
     id: 'agriassist-ai',
@@ -255,6 +260,11 @@ export const FEATURED_PROJECTS = [
         { label: 'ANALYTICS', value: 'Real-time' },
       ],
     },
+    architecture: 'React.js SPA -> Firebase (Auth & Cloud DB) + Gemini AI API',
+    contribution:
+      'Integrated Gemini AI prompt workflows for crop diagnostics, yield optimization views, and advisory screens.',
+    outcome:
+      'Deployed live on Firebase Hosting delivering instant AI-assisted farming recommendations.',
   },
   {
     id: 'hostel-mgmt',
@@ -287,6 +297,11 @@ export const FEATURED_PROJECTS = [
         { label: 'ATTENDANCE', value: '24/7 Digital' },
       ],
     },
+    architecture: 'React.js Portal -> Spring Boot MVC/REST API -> MySQL',
+    contribution:
+      'Designed relational database schema, student registration & room allocation APIs, and maintenance ticket flows.',
+    outcome:
+      'Centralizes student profiles, room availability, and warden complaint workflows in a unified portal.',
   },
   {
     id: 'leave-mgmt',
@@ -320,6 +335,11 @@ export const FEATURED_PROJECTS = [
         { label: 'BALANCES', value: 'Real-time' },
       ],
     },
+    architecture: 'React.js Client -> Node.js / Express REST API -> MongoDB',
+    contribution:
+      'Developed auth flows, employee leave submission & status tracking UI, and admin approval/rejection endpoints.',
+    outcome:
+      'Deployed live on Vercel enabling paperless request submission and real-time leave balance visibility.',
   },
 ];
 
@@ -379,8 +399,7 @@ export const ACHIEVEMENTS = [
     id: 'gdg-hackathon',
     title: '2nd Place — GDG Hackathon',
     badgeText: 'HACKATHON WINNER',
-    rarity: 'LEGENDARY',
-    xpValue: '+500 XP',
+    categoryTag: 'AWARD',
     badgeColor: 'amber',
     hex: '#F59E0B',
     accentClass: 'text-amber-400',
@@ -392,8 +411,7 @@ export const ACHIEVEMENTS = [
     id: 'national-science-day-2026',
     title: '3rd Prize — National Science Day 2026',
     badgeText: 'PROJECT CONTEST WINNER',
-    rarity: 'EPIC',
-    xpValue: '+350 XP',
+    categoryTag: 'AWARD',
     badgeColor: 'amber',
     hex: '#FBBF24',
     accentClass: 'text-amber-400',
@@ -405,8 +423,7 @@ export const ACHIEVEMENTS = [
     id: 'gdg-team-lead',
     title: 'Core Team Lead — Google Developer Groups',
     badgeText: 'GDG CORE LEADERSHIP',
-    rarity: 'LEGENDARY',
-    xpValue: '+450 XP',
+    categoryTag: 'LEADERSHIP',
     badgeColor: 'cyan',
     hex: '#38BDF8',
     accentClass: 'text-lab-cyan',
@@ -418,8 +435,7 @@ export const ACHIEVEMENTS = [
     id: 'gfg-ca',
     title: 'GeeksforGeeks Campus Ambassador',
     badgeText: 'COMMUNITY AMBASSADOR',
-    rarity: 'EPIC',
-    xpValue: '+300 XP',
+    categoryTag: 'COMMUNITY',
     badgeColor: 'emerald',
     hex: '#10B981',
     accentClass: 'text-emerald-400',
@@ -431,8 +447,7 @@ export const ACHIEVEMENTS = [
     id: 'event-coord',
     title: 'Event Coordinator — HackIndia Hackathon',
     badgeText: 'HACKINDIA // INTELINFO',
-    rarity: 'RARE',
-    xpValue: '+250 XP',
+    categoryTag: 'LEADERSHIP',
     badgeColor: 'indigo',
     hex: '#818CF8',
     accentClass: 'text-indigo-400',
@@ -444,8 +459,7 @@ export const ACHIEVEMENTS = [
     id: 'trip-coord',
     title: 'Trip Coordinator — College Events',
     badgeText: 'COLLEGE LOGISTICS',
-    rarity: 'RARE',
-    xpValue: '+200 XP',
+    categoryTag: 'ORGANIZER',
     badgeColor: 'purple',
     hex: '#C084FC',
     accentClass: 'text-purple-400',

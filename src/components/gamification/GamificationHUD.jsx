@@ -73,40 +73,27 @@ export const GamificationHUD = () => {
 
   return (
     <>
-      {/* Subtle Top-Center Level-Up Notification Banner */}
+      {/* Subtle Top-Center Level-Up Pill */}
       <AnimatePresence>
         {levelUpBanner && (
           <motion.div
-            initial={{ opacity: 0, y: -28, scale: 0.92 }}
+            initial={{ opacity: 0, y: -16, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -24, scale: 0.95 }}
-            transition={{ type: 'spring', stiffness: 360, damping: 26 }}
-            className="fixed top-20 left-1/2 -translate-x-1/2 z-[90] pointer-events-none px-4 w-full max-w-sm"
+            exit={{ opacity: 0, y: -16, scale: 0.95 }}
+            transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+            className="fixed top-20 left-1/2 -translate-x-1/2 z-[90] pointer-events-none px-4"
             role="status"
             aria-live="polite"
           >
-            <div className="relative overflow-hidden rounded-xl border border-purple-400/50 bg-[#0B1022]/95 backdrop-blur-xl px-5 py-3 shadow-[0_0_40px_rgba(168,85,247,0.35)]">
-              <div className="absolute inset-0 bg-gradient-to-r from-sky-500/15 via-purple-500/20 to-emerald-500/15 pointer-events-none" />
-              <div className="relative flex items-center gap-3">
-                <div
-                  className="w-10 h-10 rounded-lg flex items-center justify-center border border-white/15 shrink-0"
-                  style={{ background: `${levelUpBanner.color}22` }}
-                >
-                  <Sparkles className="w-5 h-5" style={{ color: levelUpBanner.color }} />
-                </div>
-                <div className="min-w-0">
-                  <div className="font-mono text-[10px] tracking-[0.2em] text-purple-300 uppercase">
-                    // LEVEL_UP_UNLOCKED
-                  </div>
-                  <div className="font-display font-bold text-sm sm:text-base text-white flex items-center gap-2">
-                    <span>LVL {levelUpBanner.level}</span>
-                    <span className="text-white/40">•</span>
-                    <span style={{ color: levelUpBanner.color }} className="font-mono text-xs truncate">
-                      {levelUpBanner.title}
-                    </span>
-                  </div>
-                </div>
-              </div>
+            <div className="rounded-full border border-sky-400/40 bg-lab-panel/95 backdrop-blur-xl px-4 py-1.5 shadow-lg flex items-center gap-2 whitespace-nowrap">
+              <Sparkles className="w-3.5 h-3.5" style={{ color: levelUpBanner.color }} />
+              <span className="font-mono text-[11px] font-bold text-lab-text-primary">
+                Explorer Rank LV{levelUpBanner.level}
+              </span>
+              <span className="text-lab-text-muted text-[10px]">•</span>
+              <span style={{ color: levelUpBanner.color }} className="font-mono text-[10px]">
+                {levelUpBanner.title}
+              </span>
             </div>
           </motion.div>
         )}

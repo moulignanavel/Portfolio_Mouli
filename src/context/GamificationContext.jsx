@@ -206,19 +206,7 @@ export const GamificationProvider = ({ children }) => {
         let nextXp = prev.xp + milestone.xp;
         let nextUnlocked = prev.unlockedAchievements;
 
-        // Suppress noisy toast on initial home load so hero stays clean
-        if (sectionId !== 'home') {
-          enqueueToast({
-            kind: 'milestone',
-            title: milestone.badge,
-            subtitle: `Explored ${milestone.label}`,
-            xp: milestone.xp,
-            color: 'cyan',
-          });
-          soundEngine.playXp();
-        }
-
-        // Check full exploration bonus
+        // Track section exploration silently in the XP pill to keep scrolling distraction-free for recruiters
         if (
           nextVisited.length === SECTION_MILESTONES.length &&
           !nextUnlocked.includes('full_scan')

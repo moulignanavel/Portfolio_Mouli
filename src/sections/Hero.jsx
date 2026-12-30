@@ -10,6 +10,7 @@ import { HeroFallbackCore } from '../components/three/HeroFallbackCore';
 import {
   Github,
   Linkedin,
+  Mail,
   ArrowRight,
   Code2,
   Cpu,
@@ -18,9 +19,18 @@ import {
   Check,
   Download,
   Orbit,
-  Sparkles,
+  Briefcase,
+  FolderGit2,
+  Award,
+  GraduationCap,
 } from 'lucide-react';
-import { PERSONAL_INFO, HERO_ORBIT_TECHS } from '../data/portfolioData';
+import {
+  PERSONAL_INFO,
+  HERO_ORBIT_TECHS,
+  FEATURED_PROJECTS,
+  INTERNSHIPS,
+  CERTIFICATIONS,
+} from '../data/portfolioData';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { useGamification } from '../context/GamificationContext';
 import { soundEngine } from '../utils/soundEngine';
@@ -240,11 +250,26 @@ export const Hero = React.memo(() => {
   const [viewMode, setViewMode] = useState('orbit'); // 'orbit' | 'ide'
   const [webglFailed, setWebglFailed] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
   const [pausedTechId, setPausedTechId] = useState(null);
   const [activeSpotlight, setActiveSpotlight] = useState({ x: 50, y: 50 });
 
   const pointerRef = useRef({ x: 0, y: 0 });
-  const typedRole = useTypingRoles(PERSONAL_INFO.roles, prefersReducedMotion);
+  const typedRole = useTypingRoles(
+    PERSONAL_INFO.roles.slice(1),
+    prefersReducedMotion
+  );
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PERSONAL_INFO.email);
+    } catch {
+      // Fallback ignored silently
+    }
+    setCopiedEmail(true);
+    unlockAchievement('signal_sender');
+    setTimeout(() => setCopiedEmail(false), 2000);
+  };
 
   const handleWebGLError = useCallback(() => {
     setWebglFailed(true);
@@ -312,54 +337,69 @@ export const Hero = React.memo(() => {
 
       <Container className="relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-          {/* Left Column: Futuristic Developer Identity */}
+          {/* Left Column: Instant Clear Developer Identity */}
           <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+            initial={prefersReducedMotion ? false : { opacity: 0.96, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-6 flex flex-col items-start text-left"
           >
             {/* Status Chips */}
-            <div className="flex flex-wrap items-center gap-2 mb-5">
-              <Badge variant="cyan" size="md" dot dotPulse>
-                Available for Opportunities
+            <div className="flex flex-wrap items-center gap-2 mb-4">
+              <Badge variant="emerald" size="md" dot dotPulse>
+                Open to Internships &amp; Full-Time Roles
               </Badge>
-              <Badge variant="purple" size="sm" icon={Cpu}>
-                Class of {PERSONAL_INFO.graduationYear}
+              <Badge variant="outline" size="sm" icon={Cpu}>
+                B.Tech IT • {PERSONAL_INFO.graduationYear}
               </Badge>
             </div>
 
-            {/* Greeting & Animated Name */}
-            <p className="font-mono text-xs sm:text-sm text-indigo-400 tracking-[0.2em] uppercase mb-2">
-              // INITIALIZING DEVELOPER PROFILE
-            </p>
-            <h1 className="font-display text-3xl sm:text-5xl xl:text-6xl font-bold tracking-tight text-lab-text-primary leading-[1.08] mb-3">
+            {/* Name */}
+            <h1 className="font-display text-3xl sm:text-5xl xl:text-6xl font-bold tracking-tight text-lab-text-primary leading-[1.08] mb-2">
               Hi, I&apos;m{' '}
               <span className="animate-gradient-text inline-block">
                 {PERSONAL_INFO.name}
               </span>
             </h1>
 
-            {/* Typing Animation Role Headline */}
-            <div className="min-h-[2.4rem] sm:min-h-[2.8rem] flex items-center gap-2 mb-4">
-              <span className="font-mono text-sm sm:text-lg text-lab-cyan font-semibold">
-                &gt; {typedRole}
+            {/* Immediate Static Professional Role (Visible in < 1s) */}
+            <h2 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold text-lab-text-primary leading-tight mb-2">
+              {PERSONAL_INFO.primaryRole}
+            </h2>
+
+            {/* Subtle Secondary Typing Focus Line */}
+            <div className="min-h-[1.75rem] flex items-center gap-2 mb-4">
+              <span className="font-mono text-xs sm:text-sm text-lab-cyan font-medium">
+                Focus: {typedRole}
               </span>
-              <span className="inline-block w-2.5 h-5 sm:h-6 bg-purple-400 shadow-[0_0_12px_rgba(168,85,247,0.85)] animate-blink shrink-0" />
+              <span className="inline-block w-1.5 h-4 bg-sky-400/80 animate-blink shrink-0" />
             </div>
 
             {/* Value Statement */}
-            <p className="text-sm sm:text-base text-lab-text-secondary leading-relaxed max-w-xl mb-7">
-              Final-year Information Technology student engineering high-performance{' '}
+            <p className="text-sm sm:text-base text-lab-text-secondary leading-relaxed max-w-xl mb-6">
+              Final-year Information Technology student (<span className="font-mono font-semibold text-lab-text-primary">CGPA 8.81</span>) building scalable{' '}
               <span className="text-lab-text-primary font-medium">Java Spring Boot</span> backends,
-              dynamic <span className="text-lab-text-primary font-medium">React.js</span> interfaces,
-              scalable RESTful APIs, and AI-powered full-stack systems.
+              responsive <span className="text-lab-text-primary font-medium">React.js</span> interfaces,
+              secure REST APIs, and MySQL-backed web applications.
             </p>
 
-            {/* Animated Magnetic CTA Buttons */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 w-full sm:w-auto mb-7">
+            {/* Primary CTAs */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto mb-6">
               <MagneticButton
                 variant="primary"
+                size="lg"
+                icon={Download}
+                iconPosition="left"
+                onClick={handleResumeDownload}
+                aria-label="Download Mowleeswaran G Resume (PDF)"
+                className="w-full sm:w-auto font-mono text-sm rounded-xl"
+                wrapperClassName="w-full sm:w-auto"
+              >
+                Download Resume (PDF)
+              </MagneticButton>
+
+              <MagneticButton
+                variant="secondary"
                 size="lg"
                 icon={ArrowRight}
                 iconPosition="right"
@@ -369,48 +409,51 @@ export const Hero = React.memo(() => {
               >
                 Explore Projects
               </MagneticButton>
-
-              <MagneticButton
-                variant="secondary"
-                size="lg"
-                icon={Download}
-                iconPosition="left"
-                onClick={handleResumeDownload}
-                className="w-full sm:w-auto font-mono text-sm rounded-xl"
-                wrapperClassName="w-full sm:w-auto"
-              >
-                Download Resume
-              </MagneticButton>
             </div>
 
-            {/* Social Strip & Tech Quick Badges */}
-            <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-5 border-t border-lab-border w-full">
-              <span className="text-[11px] font-mono text-lab-text-muted uppercase tracking-widest">
-                Connect:
-              </span>
-              <div className="flex items-center gap-2">
-                <IconButton
-                  icon={Github}
-                  label="GitHub Profile"
-                  variant="outline"
-                  size="md"
-                  href={PERSONAL_INFO.githubUrl}
-                  target="_blank"
-                />
-                <IconButton
-                  icon={Linkedin}
-                  label="LinkedIn Profile"
-                  variant="outline"
-                  size="md"
-                  href={PERSONAL_INFO.linkedinUrl}
-                  target="_blank"
-                />
-              </div>
-
-              <div className="sm:ml-auto flex items-center gap-2 text-[11px] font-mono text-lab-text-muted">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.9)]" />
-                <span>JAVA • SPRING • REACT • MYSQL</span>
-              </div>
+            {/* Direct Contact Strip: GitHub, LinkedIn, Email & One-Click Copy */}
+            <div className="flex flex-wrap items-center gap-2.5 pt-4 border-t border-lab-border w-full">
+              <IconButton
+                icon={Github}
+                label="GitHub Profile"
+                variant="outline"
+                size="md"
+                href={PERSONAL_INFO.githubUrl}
+                target="_blank"
+              />
+              <IconButton
+                icon={Linkedin}
+                label="LinkedIn Profile"
+                variant="outline"
+                size="md"
+                href={PERSONAL_INFO.linkedinUrl}
+                target="_blank"
+              />
+              <IconButton
+                icon={Mail}
+                label={`Email ${PERSONAL_INFO.email}`}
+                variant="outline"
+                size="md"
+                href={`mailto:${PERSONAL_INFO.email}`}
+              />
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="inline-flex items-center gap-2 px-3 py-2 rounded-lab border border-lab-border bg-lab-panel/70 hover:border-sky-400/50 text-xs font-mono text-lab-text-secondary hover:text-lab-cyan transition-colors cursor-pointer"
+                aria-label="Copy email address"
+              >
+                {copiedEmail ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                    <span className="text-emerald-400">Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5" />
+                    <span className="truncate max-w-[190px] sm:max-w-none">{PERSONAL_INFO.email}</span>
+                  </>
+                )}
+              </button>
             </div>
           </motion.div>
 
@@ -518,8 +561,7 @@ export const Hero = React.memo(() => {
                     />
 
                     {/* Subtle hint pill */}
-                    <div className="absolute bottom-1 left-1/2 -translate-x-1/2 z-40 px-3 py-1 rounded-full bg-lab-panel/75 border border-lab-border backdrop-blur-md text-[10px] font-mono text-lab-text-secondary flex items-center gap-1.5 whitespace-nowrap">
-                      <Sparkles className="w-3 h-3 text-purple-400" />
+                    <div className="absolute bottom-1 left-1/2 -translate-x-1/2 z-40 px-3 py-1 rounded-full bg-lab-panel/75 border border-lab-border backdrop-blur-md text-[10px] font-mono text-lab-text-secondary whitespace-nowrap">
                       <span>Hover or click orbiting tech icons</span>
                     </div>
                   </motion.div>
@@ -651,6 +693,69 @@ export const Hero = React.memo(() => {
               ))}
             </div>
           </motion.div>
+        </div>
+        {/* Recruiter 30-Second At-a-Glance Snapshot */}
+        <div className="mt-10 pt-6 border-t border-lab-border/70 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          {[
+            {
+              href: '#experience',
+              icon: Briefcase,
+              value: `${INTERNSHIPS.length}`,
+              label: 'Developer Internships',
+              sub: 'Infosys • SkillSync • IBM',
+              color: 'text-emerald-400',
+            },
+            {
+              href: '#projects',
+              icon: FolderGit2,
+              value: `${FEATURED_PROJECTS.length}`,
+              label: 'Full-Stack & AI Builds',
+              sub: '3 Deployed Live',
+              color: 'text-sky-400',
+            },
+            {
+              href: '#certifications',
+              icon: Award,
+              value: `${CERTIFICATIONS.length}`,
+              label: 'Verified Certifications',
+              sub: 'Infosys • Google • Azure',
+              color: 'text-amber-400',
+            },
+            {
+              href: '#education',
+              icon: GraduationCap,
+              value: '8.81',
+              label: 'B.Tech IT CGPA',
+              sub: 'Class of 2027',
+              color: 'text-indigo-400',
+            },
+          ].map((item) => {
+            const ItemIcon = item.icon;
+            return (
+              <a
+                key={item.label}
+                href={item.href}
+                className="group p-3.5 sm:p-4 rounded-2xl glass-panel border border-lab-border hover:border-sky-400/45 transition-all flex items-center gap-3"
+              >
+                <div className="w-10 h-10 rounded-xl bg-lab-bg/70 border border-lab-border flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                  <ItemIcon className={cn('w-4 h-4', item.color)} />
+                </div>
+                <div className="min-w-0">
+                  <div className="flex items-baseline gap-1.5">
+                    <span className={cn('font-display text-lg sm:text-xl font-bold', item.color)}>
+                      {item.value}
+                    </span>
+                    <span className="font-mono text-[11px] font-semibold text-lab-text-primary truncate">
+                      {item.label}
+                    </span>
+                  </div>
+                  <span className="font-mono text-[10px] text-lab-text-muted block truncate">
+                    {item.sub}
+                  </span>
+                </div>
+              </a>
+            );
+          })}
         </div>
       </Container>
     </section>

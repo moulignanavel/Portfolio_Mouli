@@ -18,6 +18,7 @@ import {
   User,
   AtSign,
   ExternalLink,
+  FileText,
 } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { useGamification } from '../context/GamificationContext';
@@ -116,9 +117,9 @@ export const Contact = () => {
           {/* Left Column: Direct Contact Channels */}
           <motion.div
             className="lg:col-span-5 space-y-4"
-            initial={{ opacity: 0, x: -18 }}
+            initial={{ opacity: 0.92, x: -12 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
+            viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           >
             <GlassCard glow="emerald" padding="md">
@@ -220,14 +221,43 @@ export const Contact = () => {
                 </div>
               </a>
             </TiltCard>
+
+            {/* ATS Resume Card */}
+            <TiltCard glow="emerald" padding="sm" maxTilt={5}>
+              <a
+                href={PERSONAL_INFO.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => unlockAchievement('resume_collector')}
+                className="flex items-center justify-between gap-3"
+                aria-label="Open ATS-friendly Resume PDF"
+              >
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <div className="w-10 h-10 rounded-xl bg-lab-bg/70 border border-emerald-400/35 flex items-center justify-center text-emerald-400 shrink-0">
+                    <FileText className="w-5 h-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <span className="block text-[10px] font-mono text-lab-text-muted uppercase tracking-wider">
+                      ATS_RESUME_PDF
+                    </span>
+                    <span className="font-mono text-xs sm:text-sm font-semibold text-lab-text-primary group-hover:text-emerald-400 transition-colors truncate block">
+                      Mowleeswaran_G_Resume.pdf
+                    </span>
+                  </div>
+                </div>
+                <div className="w-9 h-9 rounded-xl bg-lab-bg/70 border border-lab-border flex items-center justify-center text-lab-text-muted group-hover:text-emerald-400 group-hover:border-emerald-400/45 transition-all shrink-0">
+                  <ExternalLink className="w-4 h-4" />
+                </div>
+              </a>
+            </TiltCard>
           </motion.div>
 
           {/* Right Column: Interactive Web3Forms Console */}
           <motion.div
             className="lg:col-span-7"
-            initial={{ opacity: 0, x: 18 }}
+            initial={{ opacity: 0.92, x: 12 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
+            viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.4, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
           >
             <GlassCard glow="cyan" padding="lg" hoverEffect={false}>

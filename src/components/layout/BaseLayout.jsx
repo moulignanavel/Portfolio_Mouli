@@ -5,43 +5,38 @@ import Footer from './Footer';
 import CustomCursor from '../common/CustomCursor';
 import CosmicBackground from '../common/CosmicBackground';
 import ScrollProgressBar from '../common/ScrollProgressBar';
-import LoadingScreen from '../common/LoadingScreen';
 import GamificationHUD from '../gamification/GamificationHUD';
 import { GamificationProvider } from '../../context/GamificationContext';
 
 /**
- * BaseLayout wrapper providing the futuristic developer universe backdrop,
- * loading screen, scroll progress rail, gamification system, sticky navbar,
- * main content area, footer, and custom cursor.
+ * BaseLayout wrapper — renders portfolio content immediately with zero blocking splash screen
+ * so recruiters and hiring managers see the developer profile in < 1 second.
  */
 export const BaseLayout = ({ children }) => {
   return (
     <MotionConfig reducedMotion="user">
       <GamificationProvider>
         <div className="min-h-screen bg-lab-bg text-lab-text-primary flex flex-col relative overflow-x-hidden selection:bg-indigo-500/35 selection:text-lab-text-primary">
-          {/* Futuristic One-Time Boot Screen */}
-          <LoadingScreen />
-
-          {/* Interactive Custom Cursor */}
+          {/* Subtle Interactive Cursor Accent */}
           <CustomCursor />
 
           {/* Top Scroll Progress Rail */}
           <ScrollProgressBar />
 
-          {/* Cosmic Nebula & Particle Constellation Backdrop */}
+          {/* Subtle Ambient Nebula & Particle Backdrop */}
           <CosmicBackground />
 
-          {/* Sticky Gamified Navigation */}
+          {/* Sticky Navigation */}
           <Navbar />
 
-          {/* Non-Intrusive XP Toasts, Level-Up Banner & Mission Log Drawer */}
+          {/* Optional, Non-Intrusive Explorer HUD & Drawer */}
           <GamificationHUD />
 
-          {/* Main Content Area */}
+          {/* Main Content Area — Immediate Visibility */}
           <motion.main
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0.96 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.25 }}
             className="flex-1 relative z-10 pt-20 sm:pt-24 pb-8 sm:pb-12"
           >
             {children}

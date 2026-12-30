@@ -21,7 +21,8 @@ import { cn } from '../utils/cn';
  */
 export const Experience = () => {
   const timelineRef = useRef(null);
-  const [expandedId, setExpandedId] = useState(INTERNSHIPS[0]?.id || null);
+  // Keep all internships expanded by default so recruiters can scan every role immediately
+  const [collapsedIds, setCollapsedIds] = useState([]);
 
   const { scrollYProgress } = useScroll({
     target: timelineRef,
@@ -31,7 +32,9 @@ export const Experience = () => {
 
   const toggleExpand = (id) => {
     soundEngine.playClick();
-    setExpandedId((prev) => (prev === id ? null : id));
+    setCollapsedIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
   };
 
   return (
@@ -65,13 +68,13 @@ export const Experience = () => {
           />
 
           {INTERNSHIPS.map((internship, index) => {
-            const isExpanded = expandedId === internship.id;
+            const isExpanded = !collapsedIds.includes(internship.id);
             return (
               <motion.div
                 key={internship.id}
-                initial={{ opacity: 0, x: -20 }}
+                initial={{ opacity: 0.92, x: -12 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
+                viewport={{ once: true, amount: 'some' }}
                 transition={{
                   duration: 0.42,
                   delay: index * 0.08,
