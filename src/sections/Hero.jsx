@@ -32,8 +32,6 @@ import {
   CERTIFICATIONS,
 } from '../data/portfolioData';
 import { useReducedMotion } from '../hooks/useReducedMotion';
-import { useGamification } from '../context/GamificationContext';
-import { soundEngine } from '../utils/soundEngine';
 import { cn } from '../utils/cn';
 
 // Lazy-load heavy Three.js 3D orbital core chunk
@@ -196,7 +194,6 @@ const OrbitingTechIcons = ({ pausedId, setPausedId, onSelectTech, prefersReduced
               type="button"
               onMouseEnter={() => {
                 setPausedId(tech.id);
-                soundEngine.playHover();
               }}
               onMouseLeave={() => setPausedId(null)}
               onFocus={() => setPausedId(tech.id)}
@@ -245,7 +242,6 @@ const OrbitingTechIcons = ({ pausedId, setPausedId, onSelectTech, prefersReduced
 
 export const Hero = React.memo(() => {
   const prefersReducedMotion = useReducedMotion();
-  const { unlockAchievement } = useGamification();
 
   const [viewMode, setViewMode] = useState('orbit'); // 'orbit' | 'ide'
   const [webglFailed, setWebglFailed] = useState(false);
@@ -267,7 +263,6 @@ export const Hero = React.memo(() => {
       // Fallback ignored silently
     }
     setCopiedEmail(true);
-    unlockAchievement('signal_sender');
     setTimeout(() => setCopiedEmail(false), 2000);
   };
 
@@ -295,7 +290,6 @@ export const Hero = React.memo(() => {
       // Fallback ignored silently if clipboard blocked
     }
     setCopied(true);
-    unlockAchievement('code_inspector');
     setTimeout(() => setCopied(false), 2000);
   };
 
@@ -306,13 +300,10 @@ export const Hero = React.memo(() => {
   };
 
   const handleResumeDownload = () => {
-    unlockAchievement('resume_collector');
     window.open(PERSONAL_INFO.resumeUrl, '_blank', 'noopener,noreferrer');
   };
 
   const handleSelectTech = (tech) => {
-    soundEngine.playClick();
-    unlockAchievement('tech_explorer');
     const skillsEl = document.getElementById('skills');
     if (skillsEl) {
       skillsEl.scrollIntoView({ behavior: 'smooth' });
@@ -477,7 +468,6 @@ export const Hero = React.memo(() => {
                     key={tab.id}
                     type="button"
                     onClick={() => {
-                      soundEngine.playClick();
                       setViewMode(tab.id);
                     }}
                     className={cn(
@@ -594,7 +584,7 @@ export const Hero = React.memo(() => {
                           onClick={handleCopySnippet}
                           className="p-1.5 rounded-md text-lab-text-muted hover:text-lab-cyan hover:bg-lab-bg/60 transition-colors cursor-pointer"
                           aria-label="Copy Code Snippet"
-                          title="Copy snippet (+35 XP)"
+                          title="Copy snippet"
                         >
                           {copied ? (
                             <Check className="w-4 h-4 text-emerald-400" />

@@ -8,8 +8,6 @@ import { TechIcon } from '../components/common/TechIcons';
 import { SkillsUniverse } from '../components/skills/SkillsUniverse';
 import { Code2, Layout, Server, Database, Wrench, Cloud } from 'lucide-react';
 import { SKILL_CATEGORIES } from '../data/portfolioData';
-import { useGamification } from '../context/GamificationContext';
-import { soundEngine } from '../utils/soundEngine';
 import { cn } from '../utils/cn';
 
 const CATEGORY_ICONS = {
@@ -27,7 +25,6 @@ const CATEGORY_ICONS = {
  */
 export const Skills = React.memo(() => {
   const [selectedCategory, setSelectedCategory] = useState('all');
-  const { unlockAchievement } = useGamification();
 
   // Listen for clicks from the Hero orbiting tech icons
   useEffect(() => {
@@ -43,9 +40,7 @@ export const Skills = React.memo(() => {
   }, []);
 
   const handleSelectCategory = (id) => {
-    soundEngine.playClick();
     setSelectedCategory(id);
-    if (id !== 'all') unlockAchievement('tech_explorer');
   };
 
   const visibleCategories =

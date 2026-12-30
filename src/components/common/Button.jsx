@@ -2,7 +2,6 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { cn } from '../../utils/cn';
 import { Loader2 } from 'lucide-react';
-import { soundEngine } from '../../utils/soundEngine';
 
 /**
  * Reusable Button component with futuristic neon glow accents & tactile Framer Motion feel.
@@ -50,7 +49,6 @@ export const Button = React.forwardRef(
     const isInteractive = !disabled && !loading;
 
     const handleClick = (e) => {
-      if (isInteractive) soundEngine.playClick();
       onClick?.(e);
     };
 

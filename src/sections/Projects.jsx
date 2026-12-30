@@ -20,8 +20,6 @@ import {
   Terminal,
 } from 'lucide-react';
 import { FEATURED_PROJECTS, PERSONAL_INFO } from '../data/portfolioData';
-import { useGamification } from '../context/GamificationContext';
-import { soundEngine } from '../utils/soundEngine';
 import { cn } from '../utils/cn';
 
 const PROJECT_ICONS = {
@@ -41,7 +39,6 @@ const FILTERS = [
 export const Projects = React.memo(() => {
   const [activeFilter, setActiveFilter] = useState('all');
   const [selectedProject, setSelectedProject] = useState(null);
-  const { unlockAchievement } = useGamification();
 
   useEffect(() => {
     const onKey = (e) => {
@@ -68,13 +65,10 @@ export const Projects = React.memo(() => {
       : FEATURED_PROJECTS.filter((p) => p.filterGroup === activeFilter);
 
   const handleOpenDetails = (project) => {
-    soundEngine.playClick();
-    unlockAchievement('project_scout');
     setSelectedProject(project);
   };
 
   const handleLiveDemo = (project) => {
-    unlockAchievement('project_scout');
     window.open(project.demoUrl, '_blank', 'noopener,noreferrer');
   };
 
@@ -95,7 +89,6 @@ export const Projects = React.memo(() => {
                     key={f.id}
                     type="button"
                     onClick={() => {
-                      soundEngine.playClick();
                       setActiveFilter(f.id);
                     }}
                     className={cn(

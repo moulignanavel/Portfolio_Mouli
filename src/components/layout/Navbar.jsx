@@ -11,15 +11,9 @@ import {
   Sun,
   Moon,
   Download,
-  Volume2,
-  VolumeX,
-  Sparkles,
-  CheckCircle2,
 } from 'lucide-react';
 import { cn } from '../../utils/cn';
 import { PERSONAL_INFO } from '../../data/portfolioData';
-import { useGamification } from '../../context/GamificationContext';
-import { soundEngine } from '../../utils/soundEngine';
 
 const NAV_ITEMS = [
   { id: 'home', label: 'Home' },
@@ -33,27 +27,13 @@ const NAV_ITEMS = [
 ];
 
 /**
- * Gamified sticky navigation bar with active-section spring indicator,
- * subtle live XP progress pill, mute/unmute audio control, theme switcher,
- * Resume button, and mobile drawer navigation.
+ * Clean sticky navigation bar with active-section spring indicator,
+ * theme switcher, Resume CTA, and responsive mobile drawer.
  */
 export const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
-
-  const {
-    xp,
-    level,
-    levelProgress,
-    levelColor,
-    visitedSections,
-    explorationPercent,
-    soundEnabled,
-    toggleSound,
-    setDrawerOpen,
-    unlockAchievement,
-  } = useGamification();
 
   const [theme, setTheme] = useState(() => {
     if (typeof window !== 'undefined') {
@@ -80,7 +60,6 @@ export const Navbar = () => {
   }, [theme]);
 
   const toggleTheme = () => {
-    soundEngine.playClick();
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
 
@@ -127,7 +106,6 @@ export const Navbar = () => {
   }, [mobileMenuOpen]);
 
   const scrollToSection = (id) => {
-    soundEngine.playClick();
     setMobileMenuOpen(false);
     setActiveSection(id);
     const element = document.getElementById(id);
@@ -139,7 +117,6 @@ export const Navbar = () => {
   };
 
   const handleResumeClick = () => {
-    unlockAchievement('resume_collector');
     window.open(PERSONAL_INFO.resumeUrl, '_blank', 'noopener,noreferrer');
   };
 
@@ -183,7 +160,6 @@ export const Navbar = () => {
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
-            const visited = visitedSections.includes(item.id);
             return (
               <a
                 key={item.id}
@@ -193,7 +169,7 @@ export const Navbar = () => {
                   scrollToSection(item.id);
                 }}
                 className={cn(
-                  'relative px-2.5 xl:px-3 py-1.5 text-xs font-mono transition-colors duration-200 rounded-full flex items-center gap-1.5',
+                  'relative px-2.5 xl:px-3 py-1.5 text-xs font-mono transition-colors duration-200 rounded-full flex items-center',
                   isActive
                     ? 'text-sky-600 dark:text-sky-300 font-semibold'
                     : 'text-lab-text-secondary hover:text-lab-text-primary'
@@ -207,62 +183,13 @@ export const Navbar = () => {
                   />
                 )}
                 <span className="relative z-10">{item.label}</span>
-                {visited && !isActive && item.id !== 'home' && (
-                  <span
-                    className="relative z-10 w-1 h-1 rounded-full bg-emerald-400/80"
-                    title="Explored"
-                  />
-                )}
               </a>
             );
           })}
         </nav>
 
-        {/* Right: XP Indicator, Sound, Theme & Resume */}
+        {/* Right: Theme Toggle & Resume CTA */}
         <div className="hidden lg:flex items-center gap-2 shrink-0">
-          {/* Interactive XP Pill */}
-          <button
-            onClick={() => {
-              soundEngine.playClick();
-              setDrawerOpen(true);
-            }}
-            className="group flex items-center gap-2 px-3 py-1.5 rounded-full bg-lab-panel/85 border border-lab-border hover:border-purple-400/50 transition-all cursor-pointer"
-            title="Open Explorer Mission Log"
-            aria-label={`Level ${level}, ${xp} XP. Open Explorer Log.`}
-          >
-            <Sparkles className="w-3.5 h-3.5 shrink-0" style={{ color: levelColor }} />
-            <div className="flex flex-col items-start leading-none gap-1">
-              <div className="flex items-center gap-1.5 font-mono text-[10px] font-bold">
-                <span style={{ color: levelColor }}>LV{level}</span>
-                <span className="text-lab-text-primary">{xp} XP</span>
-              </div>
-              <div className="w-16 h-1 rounded-full bg-lab-bg overflow-hidden">
-                <motion.div
-                  initial={false}
-                  animate={{ width: `${levelProgress}%` }}
-                  transition={{ duration: 0.45, ease: 'easeOut' }}
-                  className="h-full rounded-full bg-gradient-to-r from-sky-400 via-indigo-400 to-purple-400"
-                />
-              </div>
-            </div>
-          </button>
-
-          {/* Sound Toggle */}
-          <button
-            onClick={toggleSound}
-            className={cn(
-              'w-9 h-9 rounded-xl border transition-all flex items-center justify-center cursor-pointer',
-              soundEnabled
-                ? 'bg-sky-500/15 border-sky-400/45 text-lab-cyan shadow-[0_0_16px_-6px_rgba(56,189,248,0.6)]'
-                : 'bg-lab-panel/85 border-lab-border text-lab-text-secondary hover:text-lab-cyan hover:border-sky-400/35'
-            )}
-            aria-label={soundEnabled ? 'Mute sound effects' : 'Enable sound effects'}
-            title={soundEnabled ? 'Mute SFX' : 'Enable subtle SFX'}
-          >
-            {soundEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
-          </button>
-
-          {/* Theme Toggle */}
           <button
             onClick={toggleTheme}
             className="w-9 h-9 rounded-xl bg-lab-panel/85 border border-lab-border text-lab-text-secondary hover:text-lab-cyan hover:border-sky-400/35 transition-all flex items-center justify-center cursor-pointer"
@@ -276,7 +203,6 @@ export const Navbar = () => {
             )}
           </button>
 
-          {/* Resume CTA */}
           <Button
             variant="primary"
             size="sm"
@@ -292,33 +218,6 @@ export const Navbar = () => {
 
         {/* Mobile Actions */}
         <div className="flex items-center gap-1.5 lg:hidden shrink-0">
-          <button
-            onClick={() => {
-              soundEngine.playClick();
-              setDrawerOpen(true);
-            }}
-            className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-lab-panel/90 border border-lab-border font-mono text-[10px] font-bold text-lab-text-primary cursor-pointer"
-            aria-label="Open Explorer Mission Log"
-          >
-            <Sparkles className="w-3 h-3" style={{ color: levelColor }} />
-            <span style={{ color: levelColor }}>LV{level}</span>
-            <span className="hidden xs:inline text-lab-text-muted">•</span>
-            <span className="hidden xs:inline">{xp}</span>
-          </button>
-
-          <button
-            onClick={toggleSound}
-            className={cn(
-              'w-9 h-9 rounded-xl border flex items-center justify-center cursor-pointer',
-              soundEnabled
-                ? 'bg-sky-500/15 border-sky-400/45 text-lab-cyan'
-                : 'bg-lab-panel/90 border-lab-border text-lab-text-secondary'
-            )}
-            aria-label={soundEnabled ? 'Mute sound effects' : 'Enable sound effects'}
-          >
-            {soundEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
-          </button>
-
           <button
             onClick={toggleTheme}
             className="w-9 h-9 rounded-xl bg-lab-panel/90 border border-lab-border text-lab-text-secondary flex items-center justify-center cursor-pointer"
@@ -354,16 +253,15 @@ export const Navbar = () => {
           >
             <Container className="py-5 flex flex-col gap-4">
               <div className="flex items-center justify-between pb-3 border-b border-lab-border/70">
-                <span className="font-mono text-xs text-lab-text-muted">// NAV_CONSOLE</span>
-                <Badge variant="purple" size="sm" dot>
-                  {explorationPercent}% EXPLORED
+                <span className="font-mono text-xs text-lab-text-muted">// NAVIGATION</span>
+                <Badge variant="emerald" size="sm" dot>
+                  OPEN TO ROLES
                 </Badge>
               </div>
 
               <nav className="grid grid-cols-1 gap-1">
                 {NAV_ITEMS.map((item, index) => {
                   const isActive = activeSection === item.id;
-                  const visited = visitedSections.includes(item.id);
                   return (
                     <motion.a
                       key={item.id}
@@ -385,7 +283,6 @@ export const Navbar = () => {
                       <div className="flex items-center gap-3">
                         <span className="text-[11px] text-lab-text-muted">0{index + 1}.</span>
                         <span>{item.label}</span>
-                        {visited && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />}
                       </div>
                       <ChevronRight
                         className={cn('w-4 h-4', isActive ? 'text-lab-cyan' : 'text-lab-text-muted')}

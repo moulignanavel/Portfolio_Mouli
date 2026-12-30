@@ -21,14 +21,12 @@ import {
   FileText,
 } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
-import { useGamification } from '../context/GamificationContext';
 
 /**
  * Contact Section Component preserving 100% of Web3Forms integration,
  * honeypot spam check, clipboard copy, and real social links.
  */
 export const Contact = () => {
-  const { unlockAchievement } = useGamification();
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [formState, setFormState] = useState({ name: '', email: '', message: '', botcheck: false });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -39,7 +37,6 @@ export const Contact = () => {
     e.stopPropagation();
     navigator.clipboard?.writeText?.(PERSONAL_INFO.email);
     setCopiedEmail(true);
-    unlockAchievement('signal_sender');
     setTimeout(() => setCopiedEmail(false), 2500);
   };
 
@@ -90,7 +87,6 @@ export const Contact = () => {
 
       if (data.success) {
         setSubmitted(true);
-        unlockAchievement('signal_sender');
         setFormState({ name: '', email: '', message: '', botcheck: false });
         setTimeout(() => setSubmitted(false), 5000);
       } else {
@@ -228,7 +224,6 @@ export const Contact = () => {
                 href={PERSONAL_INFO.resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => unlockAchievement('resume_collector')}
                 className="flex items-center justify-between gap-3"
                 aria-label="Open ATS-friendly Resume PDF"
               >

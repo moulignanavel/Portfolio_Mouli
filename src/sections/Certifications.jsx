@@ -15,7 +15,6 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { CERTIFICATIONS } from '../data/portfolioData';
-import { useGamification } from '../context/GamificationContext';
 import { cn } from '../utils/cn';
 
 const ICONS = {
@@ -30,10 +29,7 @@ const ICONS = {
  * and direct Google Drive credential verification links.
  */
 export const Certifications = React.memo(() => {
-  const { unlockAchievement } = useGamification();
-
   const handleOpenCredential = (url) => {
-    unlockAchievement('credential_verifier');
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 

@@ -12,7 +12,6 @@ import {
   Building2,
 } from 'lucide-react';
 import { INTERNSHIPS } from '../data/portfolioData';
-import { soundEngine } from '../utils/soundEngine';
 import { cn } from '../utils/cn';
 
 /**
@@ -31,7 +30,6 @@ export const Experience = () => {
   const lineScaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   const toggleExpand = (id) => {
-    soundEngine.playClick();
     setCollapsedIds((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
     );
