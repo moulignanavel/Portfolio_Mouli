@@ -158,14 +158,12 @@ export const About = React.memo(() => {
               <div className="flex flex-col items-center text-center mb-5">
                 <div className="relative mb-5">
                   <div className="absolute -inset-2.5 rounded-2xl border border-dashed border-sky-400/35 animate-pulse-glow pointer-events-none" />
-                  <div className="relative w-44 h-44 sm:w-52 sm:h-52 rounded-2xl overflow-hidden border-2 border-sky-400/60 shadow-[0_0_35px_-6px_rgba(56,189,248,0.5)] bg-lab-subtle">
+                  <div className="relative w-44 h-44 sm:w-52 sm:h-52 rounded-2xl overflow-hidden border-2 border-sky-400/60 shadow-[0_0_30px_-6px_rgba(56,189,248,0.4)] bg-white">
                     <img
                       src={PERSONAL_INFO.profileImage}
                       alt={PERSONAL_INFO.name}
                       className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                     />
-                    {/* Subtle holographic scanlines */}
-                    <div className="absolute inset-0 holo-scanlines opacity-30 pointer-events-none" />
                     <div className="absolute inset-0 ring-1 ring-inset ring-white/15 rounded-2xl pointer-events-none" />
                   </div>
                 </div>

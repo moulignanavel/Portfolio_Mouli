@@ -21,8 +21,7 @@ export const PERSONAL_INFO = {
   email: 'moulignanavel@gmail.com',
   githubUrl: 'https://github.com/moulignanavel',
   linkedinUrl: 'https://www.linkedin.com/in/mowleeswaran-g-12053b299',
-  resumeUrl:
-    'https://drive.google.com/file/d/16TfpN2GqVQ3U7F52e-w5c5aZaJFwkfZc/view?usp=sharing',
+  resumeUrl: '/Mowleeswaran_G_Resume.pdf',
   profileImage: profileImg,
   availabilityText: 'Open to internships & full-time opportunities',
   location: 'Tamil Nadu / Puducherry, India',

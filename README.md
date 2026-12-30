@@ -13,7 +13,7 @@ A high-performance, responsive, micro-interactive portfolio workspace built for 
 
 - **Live Website:** [https://portfolio-mouli.vercel.app/](https://portfolio-mouli.vercel.app/)
 - **GitHub Repository:** [https://github.com/moulignanavel/Portfolio_Mouli](https://github.com/moulignanavel/Portfolio_Mouli)
-- **Official Resume:** [Mowleeswaran_G_Resume.pdf (Google Drive)](https://drive.google.com/file/d/16TfpN2GqVQ3U7F52e-w5c5aZaJFwkfZc/view?usp=sharing)
+- **Official Resume:** [Mowleeswaran_G_Resume.pdf](https://portfolio-mouli.vercel.app/Mowleeswaran_G_Resume.pdf)
 - **Direct Contact Email:** [moulignanavel@gmail.com](mailto:moulignanavel@gmail.com)
 - **LinkedIn Profile:** [linkedin.com/in/mowleeswaran-g-12053b299](https://www.linkedin.com/in/mowleeswaran-g-12053b299)
 - **GitHub Profile:** [github.com/moulignanavel](https://github.com/moulignanavel)
